@@ -1,8 +1,8 @@
-# Development Standards
+# TypeScript Full-Stack Development Standards
 
-一套用于约束开发过程、代码风格、架构设计和项目组织方式的 Codex skills，面向 TypeScript 全栈项目。
+一套用于约束开发过程、代码风格、架构设计和项目组织方式的 Codex skills。
 
-A set of Codex skills for guiding development practices, code style, architecture, and project organization, targeting TypeScript full-stack projects.
+A set of Codex skills for guiding development practices, code style, architecture, and project organization.
 
 ## Overview
 
