@@ -86,9 +86,14 @@ type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 - Group every module's public exports and expose a single grouped entry point. Callers import that entry point instead of calling isolated functions; order APIs are exposed as `RestApi.Orders.getList`, not as a standalone `getList()`.
 - Implement the grouping with a plain object or a module re-export such as `export * as Orders from './orders'`. Do not use a TypeScript `namespace`, which carries runtime semantics and is not ESM.
 
-## Generated Indexes for Extensible Code
+## Extensible Implementations
 
-For code expected to change or be extended, let Vite or Webpack scan a designated directory and generate the index instead of maintaining a hardcoded registry. In a chat application, each message type lives in that directory and the generated index is what other modules import.
+For code expected to grow by adding implementations — message types, plugins, event handlers, payment providers — put each implementation in a designated directory behind one shared interface.
+
+- Adding an implementation requires a new file and nothing else. If it also requires editing a central registry, the extension point is designed wrong.
+- Build the index from the directory, either with the build tool's own scan such as Vite `import.meta.glob` or Webpack `require.context`, or with a generation script that runs inside the verification command. Never hand-maintain the index.
+- The generated index is a build artifact and is never edited by hand. When it is committed, verification regenerates it and fails if the result differs.
+- Shared code does not branch on the implementation type. The parent asks each implementation what it declares — a renderer, a context-menu contribution, a toolbar — and composes the result. There is no `switch (message.type)` in shared UI.
 
 ## Refactor When Reuse Emerges
 

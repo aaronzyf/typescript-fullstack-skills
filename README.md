@@ -64,7 +64,7 @@ It does not cover:
 - 函数行为变了，同一次改动里重写注释并重新生成文档
 - 固定取值集合用 as const 对象加联合类型，不用 enum
 - 一份 README 同时服务人和 agent，不维护双版本文档
-- 自动生成可扩展代码的索引
+- 扩展实现按目录生成索引，共享代码不对类型分支
 - 从零创建项目时规划代码、文档和素材目录，布局先服从框架约定
 - 创建项目时询问版本库包含代码还是整个项目
 - 新建项目时初始化 Git，包管理器优先检测
@@ -92,7 +92,7 @@ General development standards covering:
 - Behavior changes rewrite the comment and regenerate the documentation in the same change
 - Fixed value sets defined as `as const` objects with union types, not enums
 - A single README serving both humans and agents, with no separate AI version
-- Generated indexes for extensible code
+- Extension points indexed from a directory, with shared code never branching on the implementation type
 - Plan code, documentation, and assets directories for new projects, with framework layout taking precedence
 - Ask whether the repository should contain the code or the entire project
 - Initialize Git for new projects and inspect the package manager
