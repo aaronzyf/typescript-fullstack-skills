@@ -93,7 +93,8 @@ For code expected to grow by adding implementations — message types, plugins, 
 - Adding an implementation requires a new file and nothing else. If it also requires editing a central registry, the extension point is designed wrong.
 - Build the index from the directory, either with the build tool's own scan such as Vite `import.meta.glob` or Webpack `require.context`, or with a generation script that runs inside the verification command. Never hand-maintain the index.
 - The generated index is a build artifact and is never edited by hand. When it is committed, verification regenerates it and fails if the result differs.
-- Shared code does not branch on the implementation type. The parent asks each implementation what it declares — a renderer, a context-menu contribution, a toolbar — and composes the result. There is no `switch (message.type)` in shared UI.
+- Shared code does not branch on the implementation type: no `switch`, no `if (type === ...)`, no ternary on the type, and no `includes` list of types. The assembler asks each implementation what it declares — a renderer, a context-menu contribution, a toolbar — and composes the result. Behavior specific to a type lives inside the implementation that owns that type.
+- The test of the design: adding one implementation touches one new directory and nothing else. If any file outside it had to change, the extension point leaks, and that file is where future conflicts will collect.
 
 ## Refactor When Reuse Emerges
 
@@ -173,6 +174,7 @@ Before reporting a task as done, confirm:
 - Every function whose behavior changed has an updated comment, and the documentation was regenerated.
 - The README and the work log are current if the task will be pushed or merged.
 - Every root script still resolves after a child script was added, renamed, or removed.
+- A new implementation changed no file outside its own directory.
 - No convention was invented silently; a gap that repeated was written into this file.
 
 ## Related Skills
