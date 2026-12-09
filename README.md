@@ -49,6 +49,7 @@ General development standards covering:
 - A single README serving both humans and agents, with no separate AI version and translation files repeating the same sections
 - Extension points indexed from a directory, with shared code never branching on the implementation type
 - Plan code, documentation, and assets directories for new projects, with framework layout taking precedence
+- Generator first for anything with a standard shape: the smallest generator, run non-interactively, with its output reviewed
 - Ask whether the repository should contain the code or the entire project
 - Initialize Git for new projects and inspect the package manager
 - Update work logs and documentation before a push, a pull request, or a merge
@@ -78,6 +79,7 @@ Frontend standards covering:
 Backend standards covering:
 
 - Horizontally scalable monoliths
+- New modules and resources created by the framework's generator, not hand-assembled files
 - Decoupled layers
 - Server-side permission checks on every endpoint, identity from the session, denying by default
 - Unguessable public identifiers, with sequential keys kept internal

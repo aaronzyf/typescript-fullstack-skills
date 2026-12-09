@@ -13,6 +13,7 @@ Apply this skill together with [development-standards](../development-standards/
 
 - Design the backend as a horizontally scalable monolith.
 - Keep each layer decoupled from the others.
+- Create a new module, provider, or resource with the framework's generator — `nest g module`, `nest g resource`, or the equivalent — never by hand. The generator produces the directory shape and the registration the framework expects; review the output and delete the parts the change does not use.
 - Place replaceable infrastructure and third-party capabilities behind interfaces or other explicit abstraction boundaries, following the general development standards.
 
 ## Authorization

@@ -143,6 +143,16 @@ Decide the layout in this order: first what the framework or build tool requires
 - When no framework or build tool owns the root, place the source under `code/<project-root>/` so that additional code directories can be added later without restructuring the repository root.
 - Create the remaining top-level directories from the start: a documentation directory, and an assets or materials directory when the project has such material. Do not scatter source files across the repository root.
 
+## Generators
+
+- Before writing anything with a standard shape — a module, a component, a service, a migration, a project, a client generated from a contract — look for the tool that generates it: the framework CLI, a `gen:` script in the repository, or the command in the tool's documentation. Use it instead of assembling the files by hand.
+- Run the smallest generator that covers the change. `nest g resource` for a single module also generates DTOs, CRUD endpoints, tests, and an entity that then have to be deleted again.
+- Run it non-interactively with explicit flags and the project-local binary (`npx`, `pnpm exec`, a devDependency), never a global install, and put the command in the work log so it can be re-run. A generator that only offers a prompt is not automatable: write by hand and record why.
+- Generated output is a starting point, not a deliverable: review it, delete unused stubs, align names with the project, and run the verification command. The generator owns the shape, not the quality.
+- Commit before regenerating, and never hand-edit a file that marks itself as generated.
+- When no generator exists, write by hand and record one line naming what was checked and why it did not apply.
+- When generated output violates a rule every time, fix the generator's configuration or template once instead of patching the output each time.
+
 ## Project Documentation and Work Log
 
 - Maintain a work log at `docs/work-log.md`: one entry per working session or milestone, recording what changed and why. Not one per commit; the work log records progress, not the commit history.
