@@ -40,7 +40,7 @@ General development standards covering:
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation
 - Errors that are never swallowed, with structured log fields
-- Abstractions for replaceable infrastructure and environment APIs, with the adapter owning namespace, serialization, defaults, and expiry instead of forwarding the raw API
+- Abstractions for replaceable infrastructure and environment APIs
 - Grouped module exports
 - Timely refactoring when reusable patterns emerge
 - A comment on every function, with API documentation generated from those comments

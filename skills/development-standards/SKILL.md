@@ -80,11 +80,6 @@ type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 
 - Put an abstraction layer in front of generic infrastructure (network requests, caching, persistence) and in front of any third-party capability that may be replaced, such as a CAPTCHA provider. Business code calls the abstraction, never the library: no `axios` in business code.
 - Do not use environment-specific APIs such as `localStorage` or `sessionStorage` directly; define an interface for the capability and use a concrete implementation of it.
-- A pass-through adapter is not an abstraction. If every caller still serializes, parses, checks for null, and supplies a default, the interface moved the work rather than removing it.
-- The adapter owns what the raw API leaves to callers: a key namespace, a value envelope, serialization on write, deserialization on read, default values on a miss, and expiry when entries may outlive their usefulness.
-- `get(key, defaultValue)` returns the stored value or the default. A stored `0`, `""`, or `false` is a value, not a miss.
-- Stored content is external input. Deserialize inside the adapter and treat a corrupt or unparseable entry as a miss after removing it; validate with a schema when the shape matters, and never let a parse error surface in a business call site.
-- Expose the capability set once — expiry, `has`, removal, enumeration — instead of letting each caller reimplement a slice with its own signature. Implementations for different environments share one contract: same method names, same return shapes.
 - Design these abstractions for cross-platform reuse: code shared by Web and React Native belongs in a common project, and platform-specific behavior belongs in platform implementations.
 
 ## Module Exports
