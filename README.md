@@ -40,6 +40,7 @@ General development standards covering:
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation
 - Errors that are never swallowed, with structured log fields
+- Error codes and messages registered in one catalog, with business errors and defects kept apart
 - Abstractions for replaceable infrastructure and environment APIs
 - Grouped module exports
 - Timely refactoring when reusable patterns emerge

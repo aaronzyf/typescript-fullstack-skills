@@ -76,6 +76,25 @@ type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 - A failed operation must be distinguishable from an empty result. Returning `null`, `[]`, or `undefined` for a failure hides it from the caller.
 - Log once, where the error is handled, never at every layer it passes through. Use structured fields — operation, entity identifier, outcome, duration — and never log secrets, tokens, or personal data.
 
+## Error Identity and Messages
+
+- An error's identity is its code; the message is a rendering. Business code throws an application error carrying a code and typed parameters, never `new Error('prose')`.
+- Register every code in one catalog file: the number, the HTTP status, the parameter names, and the text in each language. The catalog is the only place that relationship is maintained.
+- Generate the locale bundles from the catalog inside the verification command. Never edit a generated bundle by hand; a difference fails verification. A single-language project generates nothing and keeps the one file.
+- Log the code and its parameters, never the translated text. Clients branch on the code, never on the message.
+- Codes are never reused or recycled. A retired code stays in the catalog marked retired instead of being reassigned to a different failure.
+- Parameters are typed, so a missing value is a compile error rather than `undefined` inside a sentence.
+
+## Business Errors and Defects
+
+- Keep two roots: a business error is an expected outcome and part of the contract; a defect is a broken invariant, a bug, or a misconfiguration.
+- A business error returns 4xx with a stable code, a parameterized message, and a translation. It is registered in the catalog, logged at info level, and clients may branch on its code.
+- A defect returns 500 with a generic message and a request id. It is never translated, never registered in the catalog, never leaks its reason to the client, and is logged at error level with a stack and the request id so it pages someone.
+- Do not convert a defect into a business error. Wrapping a `TypeError` as "invalid input" hides the bug for as long as the code lives.
+- Input-validation failures are business errors, converted at the boundary. A raw exception must not cross into business logic.
+- Throw defects through an assertion helper such as `assertInvariant(condition, reason, context)`, not a hand-written `if (!x) throw new Error(...)`.
+- Dispatch on the error class at the API edge, never on a code prefix or an HTTP status.
+
 ## Abstraction Boundaries
 
 - Put an abstraction layer in front of generic infrastructure (network requests, caching, persistence) and in front of any third-party capability that may be replaced, such as a CAPTCHA provider. Business code calls the abstraction, never the library: no `axios` in business code.
