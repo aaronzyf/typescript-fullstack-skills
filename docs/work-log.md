@@ -49,3 +49,4 @@
 - Kept the root script mirror and tightened it instead of removing it: a child script change updates the root mirror in the same commit and is recorded in the work log, a root script pointing at a missing subproject is a defect, and a mirrored name carries the same semantics while aggregates take a distinct name such as `test:all`. Added a self-check that every root script still resolves.
 - Scoped the standards explicitly to a TypeScript full-stack stack, with work in other languages outside the system.
 - Replaced the workspace trigger "the entire stack is centered on TypeScript" with a second package becoming independently buildable or deployable, such as an app, server, worker, or CLI.
+- Added a Scope section to the README: TypeScript full-stack, one or two people with agents, a local Git repository, and platform-hosted releases; explicitly excluding other languages, multi-person process compliance, native projects, and legacy migration strategy.

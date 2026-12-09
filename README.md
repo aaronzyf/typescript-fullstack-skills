@@ -1,14 +1,46 @@
 # Development Standards
 
-一套用于约束开发过程、代码风格、架构设计和项目组织方式的 Codex skills。
+一套用于约束开发过程、代码风格、架构设计和项目组织方式的 Codex skills，面向 TypeScript 全栈项目。
 
-A set of Codex skills for guiding development practices, code style, architecture, and project organization.
+A set of Codex skills for guiding development practices, code style, architecture, and project organization, targeting TypeScript full-stack projects.
 
 ## Overview
 
-本项目采用分层设计：通用规范作为基础，其余规范沿两条轴叠加——按项目类型（前端、后端）和按生命周期阶段（测试、交付）。规范面向 TypeScript 全栈项目，其他语言不在这个体系的范围内。规范内容来自持续整理的个人开发习惯，并会随着实际使用继续演进。
+本项目采用分层设计：通用规范作为基础，其余规范沿两条轴叠加——按项目类型（前端、后端）和按生命周期阶段（测试、交付）。规范内容来自持续整理的个人开发习惯，并会随着实际使用继续演进。
 
-This project uses a layered structure: general standards provide the foundation, and the remaining standards are applied along two axes, by project type (frontend, backend) and by lifecycle stage (testing, delivery). The standards target TypeScript full-stack projects; other languages are outside this system. The rules are based on continuously collected development preferences and may evolve through future use.
+This project uses a layered structure: general standards provide the foundation, and the remaining standards are applied along two axes, by project type (frontend, backend) and by lifecycle stage (testing, delivery). The rules are based on continuously collected development preferences and may evolve through future use.
+
+## Scope
+
+这套规范适用的场景：
+
+- 前端和后端都用 TypeScript，共享类型可以直接传递，不跨语言
+- 一个人，或者一两个人加若干 agent 协作；没有评审委员会、发布窗口和值班轮岗
+- 从零新建项目，或者改造一个已有的仓库
+- 用 Git 管理，本地能执行命令
+- 发布目标是单机或平台托管的环境，不依赖专职运维
+
+它不覆盖：
+
+- 非 TypeScript 的技术栈（Go、Rust、Python 等），这些语言各自的约定不在这个体系里
+- 多人团队的流程合规：代码评审制度、发布火车、SLO 与值班
+- 非 TypeScript 的原生工程：Swift、Kotlin、Rust 桌面端、嵌入式
+- 大型遗留系统的渐进式迁移策略
+
+This set of standards applies when:
+
+- The frontend and the backend are both TypeScript, so shared types pass between them without a language boundary
+- One or two people work alongside several agents; there is no review board, release train, or on-call rotation
+- The project starts from scratch or reworks an existing repository
+- Git is the version control and commands run locally
+- Releases go to a single machine or a managed platform, without dedicated operations staff
+
+It does not cover:
+
+- Non-TypeScript stacks such as Go, Rust, or Python, whose conventions sit outside this system
+- Multi-person process compliance: review boards, release trains, SLOs, and on-call
+- Native projects outside TypeScript: Swift, Kotlin, Rust desktop, embedded
+- Progressive migration strategy for a large legacy codebase
 
 ## Skills
 
