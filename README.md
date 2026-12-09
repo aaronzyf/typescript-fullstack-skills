@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-A set of Codex skills for guiding development practices, code style, architecture, and project organization.
+A set of skills for coding agents working on TypeScript full-stack projects: development practices, code style, architecture, and project organization. Each skill is a directory with a `SKILL.md`, so any host that loads skills from a directory can use them; Codex is one such host, not a requirement.
 
 ## Overview
 
@@ -152,12 +152,13 @@ skills/
 
 ## Installation
 
-Codex loads skills from `~/.codex/skills`. Install all five directories there, then restart the agent session so the new skills are discovered.
+Install the five directories into the skill directory your agent reads. Codex reads `~/.codex/skills`; other hosts have their own path and only need it pointed at `skills/` in this repository. Restart the session so the new skills are discovered.
 
 ```sh
-mkdir -p ~/.codex/skills
+SKILLS_DIR=${SKILLS_DIR:-~/.codex/skills}
+mkdir -p "$SKILLS_DIR"
 for s in "$PWD"/skills/*; do
-  ln -sfn "$s" ~/.codex/skills/"$(basename "$s")"
+  ln -sfn "$s" "$SKILLS_DIR/$(basename "$s")"
 done
 ```
 

@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-一套用于约束开发过程、代码风格、架构设计和项目组织方式的 Codex skills。
+一套面向 TypeScript 全栈项目的 agent skills，用于约束开发过程、代码风格、架构设计和项目组织方式。每个 skill 就是一个带 `SKILL.md` 的目录，任何从目录加载 skill 的宿主都能用；Codex 只是其中之一，不是前提。
 
 ## 概览
 
@@ -152,12 +152,13 @@ skills/
 
 ## 安装
 
-Codex 从 `~/.codex/skills` 加载 skill。把五个目录都装进去，然后重启会话，新 skill 才会被发现。
+把五个目录装进你所用的 agent 的 skill 目录。Codex 读的是 `~/.codex/skills`；其他宿主各有自己的路径，指向本仓库的 `skills/` 即可。装完重启会话，新 skill 才会被发现。
 
 ```sh
-mkdir -p ~/.codex/skills
+SKILLS_DIR=${SKILLS_DIR:-~/.codex/skills}
+mkdir -p "$SKILLS_DIR"
 for s in "$PWD"/skills/*; do
-  ln -sfn "$s" ~/.codex/skills/"$(basename "$s")"
+  ln -sfn "$s" "$SKILLS_DIR/$(basename "$s")"
 done
 ```
 
