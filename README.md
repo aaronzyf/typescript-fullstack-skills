@@ -69,8 +69,9 @@ General development standards covering:
 - CSS in JS 与组件样式共置
 - 异步请求状态抽象
 - Context Provider 聚合
-- Design System 先行，并提供两个示例页面供用户确认
-- Light Mode 和 Dark Mode
+- Design System 先行：语义 token 层同时定义 Light/Dark 两套取值
+- 提供两个示例页覆盖双主题，用户确认后再进入下一步 UI
+- Light Mode 和 Dark Mode 必须都做，不做事后补加
 - 多语言需求先询问用户
 - C 端和内部产品的渲染策略
 
@@ -81,8 +82,9 @@ Frontend standards covering:
 - Co-located component styles with CSS in JS
 - Abstraction of repeated async request state
 - Context Provider composition
-- Design System before full UI design, with two example pages for user confirmation
-- Light Mode and Dark Mode
+- Design System first: semantic tokens defined for both Light and Dark modes
+- Two example pages covering both modes, confirmed by the user before further UI work
+- Light Mode and Dark Mode are both required, never added after the fact
 - Asking about multilingual support
 - Rendering strategies for consumer-facing and internal products
 

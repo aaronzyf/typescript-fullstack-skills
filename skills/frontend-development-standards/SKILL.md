@@ -34,18 +34,24 @@ When many Context Providers are required, do not write a large deeply nested JSX
 
 ## Theme Modes
 
-Frontend design must provide both Light Mode and Dark Mode.
-
-Ask the user whether multilingual support is required; do not decide this requirement without the user's answer.
+- Every frontend design provides both Light Mode and Dark Mode.
+- Retrofitting the second mode after pages are built is the main source of theme defects. Both modes are therefore completed at the Design System stage, before the first page.
 
 ## Design System
 
 Before designing the full frontend UI:
 
-1. Complete the Design System.
-2. Provide exactly two example pages that demonstrate the Design System.
-3. Ask the user to evaluate and confirm the two example pages.
-4. Proceed to the next design step only after the user confirms the examples.
+1. Define semantic color tokens instead of literal colors: surface, elevated surface, text, muted text, border, primary, destructive, and the states of each.
+2. Every token carries a value in both Light Mode and Dark Mode. A token that exists in only one mode is an unfinished token.
+3. Components reference tokens only. A literal color inside a component is a defect, not a style choice.
+4. Check contrast in both modes against the same floor before building pages.
+5. Provide exactly two example pages that demonstrate the Design System in both modes.
+6. Ask the user to evaluate and confirm the two example pages.
+7. Proceed to the next design step only after the user confirms the examples.
+
+## Localization
+
+Ask the user whether multilingual support is required; do not decide this requirement without the user's answer.
 
 ## Rendering Strategy
 

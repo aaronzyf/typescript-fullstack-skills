@@ -23,3 +23,5 @@
 - Added the requirement to identify the user at project start and scope questions according to the user's role.
 - Finalized the frontend Design System rule to require exactly two example pages and explicit user confirmation before continuing.
 - Made the kickoff two rounds by design: a universal first round carrying the role and the goal, and a professional-only second round carrying the stack, repository scope, and agent count. The cap is stated so the role branch and the question budget stop contradicting each other.
+- Turned the theme requirement into a Design System constraint: semantic color tokens carry both mode values, components reference tokens only, contrast is checked in both modes, and the two example pages demonstrate both. Dark mode is no longer a later retrofit.
+- Moved the multilingual question out of Theme Modes into its own Localization section.
