@@ -46,8 +46,9 @@ Before designing the full frontend UI:
 3. Components reference tokens only. A literal color inside a component is a defect, not a style choice.
 4. Check contrast in both modes against the same floor before building pages.
 5. Provide exactly two example pages that demonstrate the Design System in both modes.
-6. Ask the user to evaluate and confirm the two example pages.
-7. Proceed to the next design step only after the user confirms the examples.
+6. Ask the user to evaluate the two example pages.
+7. On the professional path, wait for confirmation before the next design step.
+8. On the beginner path, show the two pages with a one-sentence explanation of the layout and color decisions, then continue unless the user objects. A beginner is not asked to approve something they cannot evaluate.
 
 ## Localization
 
