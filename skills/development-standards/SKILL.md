@@ -55,6 +55,7 @@ type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 
 - Keep one `README.md` at the repository root describing the project: what it is, how to build it, how to run verification, and how it is released.
 - Humans and agents read the same README. Do not maintain a second version for AI consumption: a second copy drifts, and a drifted copy is read by the next agent as an instruction.
+- A translation is allowed as `README.<locale>.md` when it mirrors the same sections in the same order, links back to `README.md`, and changes in the same commit as the primary file. A translation is not a second version: it may not add or drop content.
 - Keep architecture notes and decision records under `docs/` when they are needed, not as a required scaffold.
 
 ## Requirements Before Implementation

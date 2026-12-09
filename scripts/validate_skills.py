@@ -2,7 +2,7 @@
 """Validate the skill files in this repository.
 
 Checks frontmatter, the companion agents/openai.yaml, relative links between
-skills, and whether the README mentions every skill.
+skills, and whether each README mentions every skill and links to the other.
 """
 
 import re
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
-README = ROOT / "README.md"
+README_FILES = [ROOT / "README.md", ROOT / "README.zh-CN.md"]
 
 SHORT_DESCRIPTION_MIN = 25
 SHORT_DESCRIPTION_MAX = 64
@@ -92,17 +92,31 @@ def check_skill(directory):
 def main():
     if not SKILLS.is_dir():
         fail("skills/ directory is missing")
+        directories = []
     else:
-        for directory in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
+        directories = sorted(p for p in SKILLS.iterdir() if p.is_dir())
+        for directory in directories:
             check_skill(directory)
 
-    if not README.is_file():
-        fail("README.md is missing")
-    else:
-        readme = README.read_text(encoding="utf-8")
-        for directory in sorted(p for p in SKILLS.iterdir() if p.is_dir()):
-            if directory.name not in readme:
-                fail(f"{directory.name}: not mentioned in README.md")
+    texts = {}
+    for path in README_FILES:
+        if not path.is_file():
+            fail(f"{path.name} is missing")
+        else:
+            texts[path.name] = path.read_text(encoding="utf-8")
+
+    for name, text in texts.items():
+        for directory in directories:
+            if directory.name not in text:
+                fail(f"{directory.name}: not mentioned in {name}")
+
+    primary = README_FILES[0].name
+    if primary in texts:
+        for path in README_FILES[1:]:
+            if path.name not in texts[primary]:
+                fail(f"{primary}: does not link to {path.name}")
+            if path.name in texts and primary not in texts[path.name]:
+                fail(f"{path.name}: does not link back to {primary}")
 
     if errors:
         for message in errors:
