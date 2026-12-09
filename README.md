@@ -71,7 +71,7 @@ Frontend standards covering:
 - Abstraction of repeated async request state
 - Context Provider composition
 - Design System first: semantic tokens defined for both Light and Dark modes
-- Two example pages covering both modes: confirmation blocks the professional path, while the beginner path continues unless the user objects
+- Design System pages as a real route: foundations, every component state, and two example compositions in both modes, with the professional path confirming and the beginner path proceeding unless they object
 - Light Mode and Dark Mode are both required, never added after the fact
 - Asking about multilingual support
 - Rendering strategies for consumer-facing and internal products
