@@ -13,6 +13,8 @@ Apply this skill together with [development-standards](../development-standards/
 
 - CI performs exactly one task: run the single verification command from [testing-standards](../testing-standards/SKILL.md) in a clean environment.
 - Do not add a CI step that cannot be run locally. A check that exists only in CI is not a check, it is a surprise.
+- The lockfile is committed and CI installs from it. Do not resolve dependency versions at deploy time.
+- A dependency audit runs in CI. A high-severity advisory is either resolved or recorded with a reason before a release.
 
 ```yaml
 # .github/workflows/verify.yml

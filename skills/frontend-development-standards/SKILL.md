@@ -54,6 +54,13 @@ Before designing the full frontend UI:
 
 Ask the user whether multilingual support is required; do not decide this requirement without the user's answer.
 
+## Accessibility
+
+- Interactive controls are real elements: `button`, `a`, and `input`, not a `div` with a click handler.
+- Every input carries a label, and every icon-only control carries an accessible name.
+- The interface is reachable by keyboard in a logical order, with a visible focus state.
+- Client-side permission checks only hide controls. The server decides, per the backend standards.
+
 ## Rendering Strategy
 
 - For consumer-facing products such as websites, prefer Next.js App Router.

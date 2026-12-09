@@ -24,10 +24,12 @@ This project uses a layered structure: general standards provide the foundation,
 - 需求文档和必要的流程图
 - 前后端共享类型与泛型设计
 - 严格类型安全和 schema 校验
+- 错误不许被吞掉，日志用结构化字段
 - 可替换基础能力与环境 API 的抽象
 - 模块导出分组
 - 发现复用模式后的及时重构
 - 每个函数都有注释，API 文档由注释生成，不手写
+- 函数行为变了，同一次改动里重写注释并重新生成文档
 - 固定取值集合用 as const 对象加联合类型，不用 enum
 - 一份 README 同时服务人和 agent，不维护双版本文档
 - 自动生成可扩展代码的索引
@@ -50,10 +52,12 @@ General development standards covering:
 - Requirements documents and necessary flowcharts
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation
+- Errors that are never swallowed, with structured log fields
 - Abstractions for replaceable infrastructure and environment APIs
 - Grouped module exports
 - Timely refactoring when reusable patterns emerge
 - A comment on every function, with API documentation generated from those comments
+- Behavior changes rewrite the comment and regenerate the documentation in the same change
 - Fixed value sets defined as `as const` objects with union types, not enums
 - A single README serving both humans and agents, with no separate AI version
 - Generated indexes for extensible code
@@ -73,6 +77,7 @@ General development standards covering:
 - UI 组件和业务组件的职责分离
 - 组件父子关系和复用设计
 - CSS in JS 与组件样式共置
+- 可访问性：真实交互元素、标签、键盘可达、可见焦点
 - 异步请求状态抽象
 - Context Provider 聚合
 - Design System 先行：语义 token 层同时定义 Light/Dark 两套取值
@@ -86,6 +91,7 @@ Frontend standards covering:
 - Separation of UI and business components
 - Parent-child component design and reuse
 - Co-located component styles with CSS in JS
+- Accessibility: real interactive elements, labels, keyboard reach, visible focus
 - Abstraction of repeated async request state
 - Context Provider composition
 - Design System first: semantic tokens defined for both Light and Dark modes
@@ -100,6 +106,7 @@ Frontend standards covering:
 
 - 可水平扩展的单体应用
 - 各层级解耦
+- 权限在服务端逐个端点判定，身份取自会话，默认拒绝
 - 后端类型设计中的复用和重构
 - 中间件建议交由用户裁决
 
@@ -107,6 +114,7 @@ Backend standards covering:
 
 - Horizontally scalable monoliths
 - Decoupled layers
+- Server-side permission checks on every endpoint, identity from the session, denying by default
 - Reuse and refactoring in backend type design
 - User review before adopting middleware
 
@@ -139,6 +147,7 @@ Testing standards covering:
 交付规范，涵盖：
 
 - CI 只跑同一条验证命令
+- 锁文件提交入库，依赖审计进 CI
 - `main` 永远可部署
 - local、preview、production 三档环境
 - 迁移一律向后兼容，不停机
@@ -149,6 +158,7 @@ Testing standards covering:
 Deployment standards covering:
 
 - CI running the same single verification command
+- A committed lockfile and a dependency audit in CI
 - A `main` branch that is always deployable
 - local, preview, and production environments
 - Backward-compatible migrations without downtime

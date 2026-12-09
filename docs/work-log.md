@@ -32,3 +32,8 @@
 - Replaced the `namespace` option for grouped exports with a plain object or `export * as`, keeping the grouped entry point while staying ESM.
 - Removed the ban on optional chaining; it stays available for genuinely optional properties.
 - Reworked the function-comment rule: every function carries a comment, and API documentation is generated from those comments in CI rather than written by hand or from memory.
+- Added an Errors section: no swallowed errors, context on every boundary crossing, one error taxonomy with one response shape, failures distinguishable from empty results, logging once at the handling layer with structured fields and no personal data.
+- Added an Authorization section to the backend standards: server-side checks on every endpoint, identity from the session, resource-level authorization, deny by default, principal-scoped queries, denials recorded as security events.
+- Added an Accessibility section to the frontend standards and moved client-side permission checks into it as a cosmetic-only measure.
+- Added a comment-currency rule: a behavior change rewrites the comment in the same change and regenerates the documentation.
+- Added lockfile and dependency-audit requirements to the CI scope in the deployment standards.

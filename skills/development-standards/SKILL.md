@@ -52,6 +52,7 @@ type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 - Avoid `any` unless it is truly necessary.
 - If a dependency does not export type definitions and no matching `@types` package exists, do not use `any` as a shortcut. Read the dependency's documentation and write accurate type definitions based on its actual API and data structures.
 - Document every function at its declaration: one sentence on what it does and when to use it, plus parameters and return value when the types alone do not make them clear. The comment is the source of truth for the generated API documentation. Never write API documentation by hand or from memory; generate it from these comments with the project's documentation tool, and build that documentation in CI.
+- When a change alters a function's behavior, rewrite its comment in the same change and regenerate the documentation. A comment that describes the previous behavior is a defect, not a stale note.
 - Inside a function body, comment only what the code cannot say: an ordering requirement, the origin of a magic value, or a workaround and the defect it avoids.
 
 ## Documentation
@@ -71,6 +72,15 @@ type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 - Validate every value entering the system from an external or untrusted source with a schema first.
 - After schema validation succeeds, map the value to an explicitly typed internal data structure.
 - External data includes frontend-to-backend input and data from any other untrusted source.
+
+## Errors
+
+- Never swallow an error. A `catch` block either handles it, adds context and rethrows it, or records it and returns an explicit failure. `catch {}` and `catch (error) { console.log(error) }` are defects.
+- Every error crossing a boundary carries context: the operation that failed and the identifiers needed to find it. Do not throw bare strings.
+- Define one error taxonomy per project and map it to one response shape at the API edge. Do not leak stack traces, queries, or upstream messages to a client.
+- A failed operation must be distinguishable from an empty result. Returning `null`, `[]`, or `undefined` for a failure hides it from the caller.
+- Log once, where the error is handled, not at every layer it passes through. Duplicate logging hides the origin.
+- Logs use structured fields rather than interpolated sentences: operation, entity identifier, outcome, duration. Never log secrets, tokens, or personal data.
 
 ## Abstraction Boundaries
 
