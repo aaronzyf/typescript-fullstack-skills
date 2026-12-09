@@ -71,7 +71,7 @@
 - 异步请求状态抽象
 - Context Provider 聚合
 - Design System 先行：语义 token 层同时定义 Light/Dark 两套取值
-- Design System 做成应用内真实页面：基础令牌、组件全部状态、两个示例页面，双主题覆盖；专业用户确认后继续，新手默认继续
+- Design System 做成应用内真实页面：基础令牌、组件全部状态、两个示例页面（本地 mock 数据），双主题覆盖；专业用户确认后继续，新手默认继续
 - Light Mode 和 Dark Mode 必须都做，不做事后补加
 - 多语言需求先询问用户
 - C 端和内部产品的渲染策略

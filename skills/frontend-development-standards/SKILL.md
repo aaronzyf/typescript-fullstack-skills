@@ -57,6 +57,7 @@ Rules for these pages:
 - Components reference tokens only. A literal color inside a component is a defect, not a style choice.
 - Check contrast in both modes against the same floor before building pages.
 - The pages import the same tokens and components as production. A palette that exists only in a document is decoration.
+- The example pages render from local mock data typed against the real domain types. They do not call the backend, so the system can be reviewed before the API exists and every state stays reproducible.
 - A component or token added to the system appears on these pages in the same change, with all of its states. A state that interaction cannot reach gets a control that forces it.
 - Every interactive state shows a visible focus ring, and every component shows its disabled, loading, and error appearance, not only its happy path.
 - Ask the user to evaluate the pages.
