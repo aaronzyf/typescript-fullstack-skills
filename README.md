@@ -83,6 +83,8 @@ Backend standards covering:
 - Horizontally scalable monoliths
 - New modules and resources created by the framework's generator, not hand-assembled files
 - An error catalog holding only codes, statuses, and parameters, with business errors and defects kept apart
+- Passwords stored only as per-user salted Argon2id or bcrypt hashes, never a fast digest, with a test proving equal passwords hash differently
+- Database tables and columns in `snake_case`, derived deterministically from the code's own camelCase names
 - Decoupled layers
 - Server-side permission checks on every endpoint, identity from the session, denying by default
 - Unguessable public identifiers, with sequential keys kept internal
