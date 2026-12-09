@@ -32,8 +32,9 @@ Apply these rules to all development work. Do not invent additional conventions.
 
 ## Documentation
 
-- Use appropriate documentation tools to build and maintain project documentation.
-- Maintain two documentation versions: one intended for human readers and one structured for AI consumption.
+- Keep one `README.md` at the repository root as the description of the project: what it is, how to build it, how to run verification, and how it is released.
+- Humans and agents read the same README. Do not maintain a second version structured for AI consumption. A second copy drifts, and a drifted copy is read by the next agent as an instruction.
+- Keep an architecture note and decision records under `docs/` when they are needed. Do not create them as a required scaffold.
 
 ## Requirements Before Implementation
 
@@ -129,9 +130,10 @@ Decide the layout in this order: first what the framework or build tool requires
 
 ## Project Documentation and Work Log
 
-- Maintain a work log throughout the project.
-- Maintain documentation that explains the project as a whole.
-- Update both the work log and the overall project documentation before every commit.
+- Maintain a work log at `docs/work-log.md` throughout the project. Write one entry per working session or milestone: what changed and why.
+- Do not write a work-log entry per commit. The work log records progress, not the commit history.
+- The README and the work log must be current before a push, a pull request, or a merge into the main branch. A commit alone does not require a documentation update.
+- Update the README when the shape of the project changes: a new module, a new dependency, a changed command, or a changed interface.
 
 ## Git Commits and Collaboration
 

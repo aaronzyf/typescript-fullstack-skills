@@ -25,12 +25,13 @@ This project uses a layered structure: general standards provide the foundation,
 - 可替换基础能力与环境 API 的抽象
 - 模块导出分组
 - 发现复用模式后的及时重构
-- 函数级注释与双版本文档
+- 函数级注释
+- 一份 README 同时服务人和 agent，不维护双版本文档
 - 自动生成可扩展代码的索引
 - 从零创建项目时规划代码、文档和素材目录，布局先服从框架约定
 - 创建项目时询问版本库包含代码还是整个项目
 - 新建项目时初始化 Git，包管理器优先检测
-- 工作日志和项目说明在提交前更新
+- 工作日志和项目说明在 push、开 PR、合并前更新
 - Git 提交和 Agent 协作约定
 - 提供选项时优先推荐用户本机已安装的选项
 - 业务逻辑不清晰时持续追问，直到剩下的未知都可逆
@@ -47,12 +48,13 @@ General development standards covering:
 - Abstractions for replaceable infrastructure and environment APIs
 - Grouped module exports
 - Timely refactoring when reusable patterns emerge
-- Function-level comments and two documentation versions
+- Function-level comments
+- A single README serving both humans and agents, with no separate AI version
 - Generated indexes for extensible code
 - Plan code, documentation, and assets directories for new projects, with framework layout taking precedence
 - Ask whether the repository should contain the code or the entire project
 - Initialize Git for new projects and inspect the package manager
-- Update work logs and project documentation before commits
+- Update work logs and documentation before a push, a pull request, or a merge
 - Git commits and agent collaboration
 - Prioritizing options already installed on the user's machine
 - Keep asking until business logic is clear or the remaining unknowns are reversible

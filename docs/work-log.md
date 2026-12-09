@@ -2,6 +2,9 @@
 
 ## 2026-12-09
 
+- Removed the two-version documentation rule. One `README.md` serves humans and agents; a second version drifts and a drifted copy is read as an instruction. Architecture notes and decision records live under `docs/` only when needed.
+- Moved the documentation gate from every commit to push, pull request, and merge. The work log records one entry per session or milestone rather than one per commit.
+
 - Reworked the new-project directory rule: the framework or build tool decides the layout first, and `code/<project-root>/` applies only when no framework owns the root. A full-stack Next.js project stays a single framework root, and frontend/backend separate deployables use the toolchain's workspace layout.
 
 - Consolidated the kickoff questions into a single `Project Kickoff` section with two profiles: a beginner path that asks only what to build and states the stack with its replacement, and a professional path that asks four questions in one round.
