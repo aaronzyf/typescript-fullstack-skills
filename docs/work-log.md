@@ -41,3 +41,5 @@
 - Rewrote all five skill descriptions to state scope and load trigger instead of referring back to the user's conventions; filled the three remaining `agents/openai.yaml` placeholders with real short descriptions.
 - Added `scripts/validate_skills.py` and a CI workflow: frontmatter, companion yaml, relative links between skills, and README coverage of every skill. Verified that it fails on a broken name and a placeholder description.
 - Added installation and validation sections to the README, with a symbolic-link install that removes the manual sync into `~/.codex/skills`.
+- Added a Task Self-Check section to the general standards: nine checks run before reporting a task as done, covering verification, tests, input validation, swallowed errors, authorization, identifiers, comment currency, documentation freshness, and silently invented conventions.
+- Moved the documentation build inside the verification command, so the API documentation is generated on every run and a comment that no longer builds fails verification.

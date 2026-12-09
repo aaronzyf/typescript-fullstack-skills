@@ -49,7 +49,7 @@ Apply this skill together with [development-standards](../development-standards/
 
 ## Single Verification Entry
 
-- One command runs the complete verification: type check, lint, and tests. It behaves identically locally and in CI.
+- One command runs the complete verification: type check, lint, tests, and generated API documentation. It behaves identically locally and in CI.
 
 ```json
 {
@@ -57,10 +57,13 @@ Apply this skill together with [development-standards](../development-standards/
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "verify": "pnpm typecheck && pnpm lint && pnpm test"
+    "docs": "typedoc",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm docs"
   }
 }
 ```
+
+- The documentation build is part of verification, so a comment that no longer builds into documentation fails the run instead of drifting.
 
 - Do not provide a second way to run tests. If a check cannot run under that single command, the check does not exist yet.
 - For repositories organized as a workspace, the same command delegates to every subproject instead of being duplicated per subproject.

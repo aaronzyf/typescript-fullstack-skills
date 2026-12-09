@@ -192,6 +192,20 @@ When the business logic is unclear, incomplete, or internally inconsistent, do n
 - For technology selection, middleware selection, or an implementation alternative outside those defaults, ask the user at the point the choice is needed. Ask once, and continue on the answer.
 - A decision is reversible when a wrong choice can be corrected in minutes without discarding completed work. Reversible decisions use the common default and are stated in one sentence.
 
+## Task Self-Check
+
+Before reporting a task as done, confirm:
+
+- The verification command passes, and no test or assertion was weakened to make it pass.
+- New behavior has a test that was observed to fail before the change.
+- Every value entering from an external source is validated by a schema before use.
+- No error is swallowed, and a failed operation is distinguishable from an empty result.
+- New endpoints check permission on the server, and identity comes from the session.
+- Public identifiers are unguessable, and no internal identifier is echoed outward.
+- Every function whose behavior changed has an updated comment, and the documentation was regenerated.
+- The README and the work log are current if the task will be pushed or merged.
+- No convention was invented silently; a gap that repeated was written into this file.
+
 ## Related Skills
 
 Apply additional skills along two axes: project type and lifecycle stage. A single project may require more than one.
