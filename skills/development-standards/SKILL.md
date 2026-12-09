@@ -35,6 +35,11 @@ Apply these rules to all development work. Do not invent additional conventions.
 - Use appropriate documentation tools to build and maintain project documentation.
 - Maintain two documentation versions: one intended for human readers and one structured for AI consumption.
 
+## Requirements Before Implementation
+
+- Write a requirements document before starting implementation.
+- Draw a flowchart when the business process or interaction flow requires one for clear understanding.
+
 ## External Data
 
 - Validate every value entering the system from an external or untrusted source with a schema first.
@@ -78,6 +83,12 @@ Before starting a project, ask the user which language they want to use for comm
 - When creating a new project, initialize a local Git repository at the same time.
 - Ask the user where the code should be pushed before configuring a remote repository or pushing the code.
 
+## Project Documentation and Work Log
+
+- Maintain a work log throughout the project.
+- Maintain documentation that explains the project as a whole.
+- Update both the work log and the overall project documentation before every commit.
+
 ## Git Commits and Collaboration
 
 - Commit changes promptly during development rather than accumulating unrelated work in one large commit.
@@ -85,6 +96,10 @@ Before starting a project, ask the user which language they want to use for comm
 - Ask the user which language should be used for commit messages before creating commits.
 - Ask the user whether the project should be developed by a single agent or multiple agents before starting implementation.
 - If multiple agents are used, create branches by functional area. Each agent develops its assigned functional area on its branch, then the completed branches are merged into the main branch.
+
+## Business Logic Clarification
+
+When the business logic is unclear, incomplete, or internally inconsistent, do not rush into writing business code. Continue asking the user focused questions until the business logic is coherent and sufficiently clear to implement.
 
 ## Decisions
 

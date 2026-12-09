@@ -17,6 +17,7 @@ This project uses a layered structure: general standards provide the foundation,
 通用开发规范，涵盖：
 
 - TypeScript 优先和 workspace 项目组织
+- 需求文档和必要的流程图
 - 前后端共享类型与泛型设计
 - 严格类型安全和 schema 校验
 - 可替换基础能力与环境 API 的抽象
@@ -25,13 +26,16 @@ This project uses a layered structure: general standards provide the foundation,
 - 函数级注释与双版本文档
 - 自动生成可扩展代码的索引
 - 创建项目时询问包管理器并初始化 Git
+- 工作日志和项目说明在提交前更新
 - Git 提交和 Agent 协作约定
 - 提供选项时优先推荐用户本机已安装的选项
+- 业务逻辑不清晰时先持续追问
 - 不确定时先询问用户
 
 General development standards covering:
 
 - TypeScript-first development and workspace organization
+- Requirements documents and necessary flowcharts
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation
 - Abstractions for replaceable infrastructure and environment APIs
@@ -40,8 +44,10 @@ General development standards covering:
 - Function-level comments and two documentation versions
 - Generated indexes for extensible code
 - Asking for a package manager and initializing Git for new projects
+- Update work logs and project documentation before commits
 - Git commits and agent collaboration
 - Prioritizing options already installed on the user's machine
+- Keep asking until business logic is clear
 - Asking the user before making uncertain decisions
 
 ### `frontend-development-standards`
