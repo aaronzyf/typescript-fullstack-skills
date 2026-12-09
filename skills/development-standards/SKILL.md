@@ -73,15 +73,28 @@ Refactor promptly when a second implementation reveals a reusable pattern. For e
 
 Apply the same approach to frontend components, backend type design, and function design. Do not keep duplicated complete types, functions, or components when a shared abstraction has become clear.
 
+## User Profile and Question Scope
+
+At the beginning of a project, ask the user to identify their role or experience level, such as a programming beginner, frontend developer, backend developer, or full-stack developer.
+
+Use the user's role to decide which questions are relevant and how much context to provide. Ask the user when a decision is materially related to their role, responsibilities, or requested outcome. If a question is clearly far outside the user's role and does not require their approval or authorization, do not burden the user with it; make a reasonable decision independently.
+
 ## Communication Language
 
 Before starting a project, ask the user which language they want to use for communication. After the user chooses a language, use that language for all subsequent questions.
+
+## New Project Directory Structure
+
+When creating a project from scratch, do not place source files directly at the project root. Create the related top-level directories together, including a dedicated code directory, a documentation directory, and an assets or materials directory as needed.
+
+Place the source code inside a project-specific root directory nested under the dedicated code directory, such as `code/<project-root>/`. This leaves room for additional code directories in the future without restructuring the project root.
 
 ## Project Initialization
 
 - When creating a new project, ask the user which package manager to use.
 - When creating a new project, initialize a local Git repository at the same time.
 - Ask the user where the code should be pushed before configuring a remote repository or pushing the code.
+- Ask the user whether the repository should contain only the code directory or the entire project directory.
 
 ## Project Documentation and Work Log
 

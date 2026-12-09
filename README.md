@@ -17,6 +17,7 @@ This project uses a layered structure: general standards provide the foundation,
 通用开发规范，涵盖：
 
 - TypeScript 优先和 workspace 项目组织
+- 项目开始时确认用户身份并按身份决定提问范围
 - 需求文档和必要的流程图
 - 前后端共享类型与泛型设计
 - 严格类型安全和 schema 校验
@@ -25,6 +26,8 @@ This project uses a layered structure: general standards provide the foundation,
 - 发现复用模式后的及时重构
 - 函数级注释与双版本文档
 - 自动生成可扩展代码的索引
+- 从零创建项目时规划代码、文档和素材目录
+- 创建项目时询问版本库包含代码还是整个项目
 - 创建项目时询问包管理器并初始化 Git
 - 工作日志和项目说明在提交前更新
 - Git 提交和 Agent 协作约定
@@ -35,6 +38,7 @@ This project uses a layered structure: general standards provide the foundation,
 General development standards covering:
 
 - TypeScript-first development and workspace organization
+- Identify the user and scope questions by role
 - Requirements documents and necessary flowcharts
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation
@@ -43,6 +47,8 @@ General development standards covering:
 - Timely refactoring when reusable patterns emerge
 - Function-level comments and two documentation versions
 - Generated indexes for extensible code
+- Plan code, documentation, and assets directories for new projects
+- Ask whether the repository should contain the code or the entire project
 - Asking for a package manager and initializing Git for new projects
 - Update work logs and project documentation before commits
 - Git commits and agent collaboration
@@ -59,7 +65,7 @@ General development standards covering:
 - CSS in JS 与组件样式共置
 - 异步请求状态抽象
 - Context Provider 聚合
-- Design System 先行
+- Design System 先行，并提供两个示例页面供用户确认
 - Light Mode 和 Dark Mode
 - 多语言需求先询问用户
 - C 端和内部产品的渲染策略
@@ -71,7 +77,7 @@ Frontend standards covering:
 - Co-located component styles with CSS in JS
 - Abstraction of repeated async request state
 - Context Provider composition
-- Design System before full UI design
+- Design System before full UI design, with two example pages for user confirmation
 - Light Mode and Dark Mode
 - Asking about multilingual support
 - Rendering strategies for consumer-facing and internal products
