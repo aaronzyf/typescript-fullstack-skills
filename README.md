@@ -208,6 +208,29 @@ skills/
     └── agents/openai.yaml
 ```
 
+## Installation
+
+Codex 从 `~/.codex/skills` 加载 skill。把五个目录都装进去，然后重启会话，新 skill 才会被发现。
+
+Codex loads skills from `~/.codex/skills`. Install all five directories there, then restart the agent session so the new skills are discovered.
+
+```sh
+mkdir -p ~/.codex/skills
+for s in "$PWD"/skills/*; do
+  ln -sfn "$s" ~/.codex/skills/"$(basename "$s")"
+done
+```
+
+符号链接让安装副本与仓库始终一致，改完即生效，不用再手动同步。不接受符号链接的话就复制目录，并在每次改动后重新复制。
+
+A symbolic link keeps the installed copy identical to this repository, so an edit here takes effect without copying again. If links are not acceptable, copy the directories and re-copy after every change.
+
+## Validation
+
+`python3 scripts/validate_skills.py` 检查 frontmatter、`agents/openai.yaml`、skill 之间的相对链接，以及 README 是否覆盖每个 skill。CI 在每次 push 和 pull request 时运行它。
+
+`python3 scripts/validate_skills.py` checks frontmatter, the companion `agents/openai.yaml`, relative links between skills, and whether the README mentions every skill. CI runs it on every push and pull request.
+
 ## Language
 
 Skill 文件本身使用英文编写，README 提供中英文双语说明。

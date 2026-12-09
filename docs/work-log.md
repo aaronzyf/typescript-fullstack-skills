@@ -38,3 +38,6 @@
 - Added a comment-currency rule: a behavior change rewrites the comment in the same change and regenerates the documentation.
 - Added lockfile and dependency-audit requirements to the CI scope in the deployment standards.
 - Added an Exposed Identifiers section to the backend standards: no guessable identifiers in APIs, URLs, filenames, or exports; sequential keys stay internal while a random public identifier is exposed; human-readable numbers carry a cryptographic random suffix; internal identifiers are not echoed back; and an unguessable identifier never substitutes for the permission check.
+- Rewrote all five skill descriptions to state scope and load trigger instead of referring back to the user's conventions; filled the three remaining `agents/openai.yaml` placeholders with real short descriptions.
+- Added `scripts/validate_skills.py` and a CI workflow: frontmatter, companion yaml, relative links between skills, and README coverage of every skill. Verified that it fails on a broken name and a placeholder description.
+- Added installation and validation sections to the README, with a symbolic-link install that removes the manual sync into `~/.codex/skills`.
