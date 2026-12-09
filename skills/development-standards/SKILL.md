@@ -14,6 +14,8 @@ Apply these rules to all development work. When a situation is not covered, appl
 - Use TypeScript whenever JavaScript is not necessary; use JavaScript only when a concrete constraint requires it, such as a tool, runtime, configuration format, or dependency that does not support TypeScript.
 - When the entire technology stack is centered on TypeScript, organize multiple projects as a workspace, with a dedicated subproject for the type definitions shared by the frontend and backend.
 - When a workspace contains multiple projects, every script used by any child project also appears in the root-level `scripts` section, and a document at the project root explains the purpose of each script.
+- Adding, renaming, or removing a child script updates the root mirror in the same commit, and that change is recorded in the work log. A root script pointing at a subproject that no longer exists is a defect, not a leftover.
+- A root name mirrors one child command with the same semantics. An aggregate spanning every project carries a distinct name such as `test:all`, so a plain `test` never means two things.
 
 ## Formatting and Linting
 
@@ -165,6 +167,7 @@ Before reporting a task as done, confirm:
 - Public identifiers are unguessable, and no internal identifier is echoed outward.
 - Every function whose behavior changed has an updated comment, and the documentation was regenerated.
 - The README and the work log are current if the task will be pushed or merged.
+- Every root script still resolves after a child script was added, renamed, or removed.
 - No convention was invented silently; a gap that repeated was written into this file.
 
 ## Related Skills
