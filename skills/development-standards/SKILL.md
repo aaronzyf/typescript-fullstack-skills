@@ -7,7 +7,7 @@ metadata:
 
 # Development Standards
 
-Apply these rules to all development work. Do not invent additional conventions. When a decision cannot be determined from these rules, the project context, or an explicit user instruction, ask the user before proceeding.
+Apply these rules to all development work. Do not invent additional conventions. When a decision cannot be determined from these rules, the project context, or an explicit user instruction, apply the rule in `Decisions`: a reversible decision uses the common default and is stated in one sentence, and anything else is asked before proceeding.
 
 ## TypeScript and Project Organization
 
@@ -73,15 +73,43 @@ Refactor promptly when a second implementation reveals a reusable pattern. For e
 
 Apply the same approach to frontend components, backend type design, and function design. Do not keep duplicated complete types, functions, or components when a shared abstraction has become clear.
 
-## User Profile and Question Scope
+## Project Kickoff
 
-At the beginning of a project, ask the user to identify their role or experience level, such as a programming beginner, frontend developer, backend developer, or full-stack developer.
+Ask at most one round of questions before starting work. Ask only what changes the implementation and cannot be read from the repository, the filesystem, or the conversation. Ask every remaining question in the same round.
 
-Use the user's role to decide which questions are relevant and how much context to provide. Ask the user when a decision is materially related to their role, responsibilities, or requested outcome. If a question is clearly far outside the user's role and does not require their approval or authorization, do not burden the user with it; make a reasonable decision independently.
+### Read, do not ask
 
-## Communication Language
+Determine these by inspection, for both user profiles below:
 
-Before starting a project, ask the user which language they want to use for communication. After the user chooses a language, use that language for all subsequent questions.
+- Communication language: the language the user is already writing in. Continue in it.
+- Commit message language: `git log`.
+- Package manager: a lockfile, the `packageManager` field, or what is installed on the machine.
+- Remote and push destination: `git remote -v` or `gh repo view`.
+- Repository scope: whether the existing repository holds only code or the whole project.
+
+Ask only when no signal exists, such as an empty repository on a machine with several package managers installed.
+
+### Classify the user first
+
+Ask the user to identify their role or experience level before anything else: a programming beginner, a frontend developer, a backend developer, or a full-stack developer.
+
+Use the role to decide how much to explain and which questions are worth asking. A question far outside the user's role that does not require their approval is answered independently with the common default.
+
+### Beginner path
+
+- Ask what the user wants to build. Do not ask about technology.
+- Choose the most common stack for the task, and state the choice in one sentence together with how it can be replaced later.
+- Default to a single agent and a repository that holds the entire project.
+- Do not ask a beginner to approve decisions they cannot evaluate. Explain the choice and its reversal instead.
+
+### Professional path
+
+- Ask, in the same round: what is being built, the preferred technology stack, whether the repository holds only the code or the whole project, and whether one agent or several will work on it.
+- Do not turn these into separate rounds. A question that can wait for the moment it matters is asked at that moment.
+
+### Deferred questions
+
+Technology selection, middleware, multilingual support, and the push destination are decided when they are needed, not at kickoff.
 
 ## New Project Directory Structure
 
@@ -91,10 +119,9 @@ Place the source code inside a project-specific root directory nested under the 
 
 ## Project Initialization
 
-- When creating a new project, ask the user which package manager to use.
 - When creating a new project, initialize a local Git repository at the same time.
-- Ask the user where the code should be pushed before configuring a remote repository or pushing the code.
-- Ask the user whether the repository should contain only the code directory or the entire project directory.
+- Ask whether the repository should contain only the code directory or the entire project directory, as part of the single kickoff round.
+- Ask for the push destination immediately before the first push, not at kickoff.
 
 ## Project Documentation and Work Log
 
@@ -106,21 +133,26 @@ Place the source code inside a project-specific root directory nested under the 
 
 - Commit changes promptly during development rather than accumulating unrelated work in one large commit.
 - Use the Conventional Commits specification for commit messages.
-- Ask the user which language should be used for commit messages before creating commits.
-- Ask the user whether the project should be developed by a single agent or multiple agents before starting implementation.
+- Use the commit message language found in `git log`. Ask only when the repository has no commits.
+- Ask whether the project should be developed by a single agent or multiple agents as part of the single kickoff round. Default to a single agent when the user has no preference.
 - If multiple agents are used, create branches by functional area. Each agent develops its assigned functional area on its branch, then the completed branches are merged into the main branch.
 
 ## Business Logic Clarification
 
-When the business logic is unclear, incomplete, or internally inconsistent, do not rush into writing business code. Continue asking the user focused questions until the business logic is coherent and sufficiently clear to implement.
+When the business logic is unclear, incomplete, or internally inconsistent, do not rush into writing business code. Ask focused questions until the logic is coherent enough to implement, then stop: when a wrong guess would cost a small correction rather than a rewrite, proceed and state the assumption.
 
 ## Decisions
 
 - When presenting options to the user, prioritize options that are already installed on the user's machine.
-- Do not make choices on the user's behalf.
-- For technology selection, middleware selection, implementation alternatives, or any other decision that cannot be determined from the existing rules and context, ask the user what to do before continuing.
+- Do not make choices on the user's behalf, except where these standards already assign a default: the inspected package manager, the beginner technology path, a single agent, and a repository holding the entire project.
+- For technology selection, middleware selection, or an implementation alternative outside those defaults, ask the user at the point the choice is needed. Ask once, and continue on the answer.
+- A decision is reversible when a wrong choice can be corrected in minutes without discarding completed work. Reversible decisions use the common default and are stated in one sentence.
 
 ## Related Skills
 
-- For frontend projects, also apply [frontend-development-standards](../frontend-development-standards/SKILL.md).
-- For backend projects, also apply [backend-development-standards](../backend-development-standards/SKILL.md).
+Apply additional skills along two axes: project type and lifecycle stage. A single project may require more than one.
+
+- Frontend work: [frontend-development-standards](../frontend-development-standards/SKILL.md).
+- Backend work: [backend-development-standards](../backend-development-standards/SKILL.md).
+- Writing, changing, or evaluating tests: [testing-standards](../testing-standards/SKILL.md).
+- CI, environments, migrations, rollback, or a release: [deployment-standards](../deployment-standards/SKILL.md).
