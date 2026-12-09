@@ -43,9 +43,9 @@ Ask the user whether multilingual support is required; do not decide this requir
 Before designing the full frontend UI:
 
 1. Complete the Design System.
-2. Provide example pages that demonstrate the Design System.
-3. Ask the user to confirm the examples.
-4. Design the full UI only after the user confirms the Design System examples.
+2. Provide exactly two example pages that demonstrate the Design System.
+3. Ask the user to evaluate and confirm the two example pages.
+4. Proceed to the next design step only after the user confirms the examples.
 
 ## Rendering Strategy
 
