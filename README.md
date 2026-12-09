@@ -173,3 +173,7 @@ MIT © 2026 aaronzyf. See [LICENSE](LICENSE).
 ## Language
 
 The skill files are written in English. Documentation is available in English and [Simplified Chinese](README.zh-CN.md), with the two files kept in the same structure.
+
+---
+
+Maintained by [Aaron](https://www.aaronzyf.com).

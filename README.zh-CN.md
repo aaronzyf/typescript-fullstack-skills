@@ -173,3 +173,7 @@ MIT © 2026 aaronzyf。见 [LICENSE](LICENSE)。
 ## 语言
 
 Skill 文件本身使用英文编写。文档提供英文和简体中文两版，两份文件保持相同的章节结构。
+
+---
+
+由 [Aaron](https://www.aaronzyf.com) 维护。
