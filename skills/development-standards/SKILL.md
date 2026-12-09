@@ -15,6 +15,8 @@ Apply these rules to all development work. Do not invent additional conventions.
 - Use JavaScript only when a concrete technical constraint requires it, such as a tool, runtime, configuration format, or dependency that does not support TypeScript.
 - If the entire project technology stack is centered on TypeScript, use a workspace to organize multiple projects.
 - In a TypeScript workspace, create a dedicated subproject for shared type definitions used by both the frontend and backend.
+- When a workspace contains multiple projects, every script used by any child project must also be represented in the root-level `scripts` section.
+- Add a document at the project root that explains the purpose of each script.
 
 ## Type Safety and Shared Types
 
@@ -26,6 +28,12 @@ Apply these rules to all development work. Do not invent additional conventions.
 - Do not use chained optional access such as `a?.b?.c` merely for convenience. Handle object structure and existence explicitly.
 - Avoid `any` unless it is truly necessary.
 - If a dependency does not export type definitions and no matching `@types` package exists, do not use `any` as a shortcut. Read the dependency's documentation and write accurate type definitions based on its actual API and data structures.
+- Add comments at function-level granularity throughout the codebase.
+
+## Documentation
+
+- Use appropriate documentation tools to build and maintain project documentation.
+- Maintain two documentation versions: one intended for human readers and one structured for AI consumption.
 
 ## External Data
 
@@ -47,6 +55,12 @@ Apply these rules to all development work. Do not invent additional conventions.
 - Callers must use the grouped public entry point instead of importing and calling isolated functions directly.
 - For example, order APIs should be exposed as `RestApi.Orders.getList`, not as a standalone `getList()` export.
 - The grouping may use a TypeScript `namespace` or any other implementation that provides the same access structure and restriction.
+
+## Generated Indexes for Extensible Code
+
+For code that is expected to change or be extended, use the relevant Vite or Webpack capabilities to scan a designated directory and generate the index code automatically. Do not maintain a hardcoded registry for extensible implementations.
+
+For example, in a chat application's message list, place each message type implementation in the designated directory and let Vite or Webpack scan that directory and generate an index file for other modules to import.
 
 ## Refactor When Reuse Emerges
 

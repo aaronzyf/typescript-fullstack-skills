@@ -23,6 +23,7 @@ This project uses a layered structure: general standards provide the foundation,
 - 模块导出分组
 - 发现复用模式后的及时重构
 - 函数级注释与双版本文档
+- 自动生成可扩展代码的索引
 - Git 提交和 Agent 协作约定
 - 不确定时先询问用户
 
@@ -35,6 +36,7 @@ General development standards covering:
 - Grouped module exports
 - Timely refactoring when reusable patterns emerge
 - Function-level comments and two documentation versions
+- Generated indexes for extensible code
 - Git commits and agent collaboration
 - Asking the user before making uncertain decisions
 
