@@ -72,6 +72,11 @@ Apply the same approach to frontend components, backend type design, and functio
 
 Before starting a project, ask the user which language they want to use for communication. After the user chooses a language, use that language for all subsequent questions.
 
+## Project Repository Initialization
+
+- When creating a new project, initialize a local Git repository at the same time.
+- Ask the user where the code should be pushed before configuring a remote repository or pushing the code.
+
 ## Git Commits and Collaboration
 
 - Commit changes promptly during development rather than accumulating unrelated work in one large commit.
