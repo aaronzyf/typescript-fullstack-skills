@@ -176,4 +176,4 @@ The skill files are written in English. Documentation is available in English an
 
 ---
 
-Maintained by [Aaron](https://www.aaronzyf.com).
+Maintained by Aaron — https://www.aaronzyf.com

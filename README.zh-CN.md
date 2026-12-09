@@ -176,4 +176,4 @@ Skill 文件本身使用英文编写。文档提供英文和简体中文两版�
 
 ---
 
-由 [Aaron](https://www.aaronzyf.com) 维护。
+由 Aaron 维护 — https://www.aaronzyf.com
