@@ -43,3 +43,4 @@
 - Added installation and validation sections to the README, with a symbolic-link install that removes the manual sync into `~/.codex/skills`.
 - Added a Task Self-Check section to the general standards: nine checks run before reporting a task as done, covering verification, tests, input validation, swallowed errors, authorization, identifiers, comment currency, documentation freshness, and silently invented conventions.
 - Moved the documentation build inside the verification command, so the API documentation is generated on every run and a comment that no longer builds fails verification.
+- Compressed the general standards from 217 to 177 lines without dropping a rule: merged repeated expressions, folded Project Initialization and business-logic clarification into their neighbouring sections, and cut duplicated API-documentation wording.
