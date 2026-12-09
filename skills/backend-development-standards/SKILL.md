@@ -32,6 +32,15 @@ Apply this skill together with [development-standards](../development-standards/
 - Do not echo internal identifiers in error messages, in responses to clients, in pagination cursors, or in uploaded file names.
 - An unguessable identifier reduces enumeration. It never replaces the permission check: authorization is decided by the principal's relationship to the record.
 
+## Query Indexes
+
+- A test that exercises a SQL query runs it against the real database engine. A mock returning fixed rows cannot show whether the query uses an index, so the plan stays unchecked.
+- For every query a test touches, read the execution plan (`EXPLAIN`, or the engine's equivalent) and confirm the access path. A full scan on a table whose filter or sort column is indexed is a defect to fix in the same change, not a performance note for later.
+- Assert the property that matters — the query does not scan the table it is expected to read through an index — never a specific index name. Renaming, splitting, or merging an index must not fail the test.
+- Seed enough rows that the optimizer would choose the index. A dozen seed rows on a developer machine always produce a scan and prove nothing.
+- Keep the plan check beside the test, so a later rewrite of the query that drops the index usage fails immediately.
+- A plan that reveals a missing index is fixed in the same change, together with its migration.
+
 ## Refactoring Backend Types
 
 When backend type designs begin to repeat or a second similar data shape appears, refactor the original design by extracting the shared structure and expressing the differences through a shared abstraction or generics.

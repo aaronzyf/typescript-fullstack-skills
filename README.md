@@ -81,6 +81,7 @@ Backend standards covering:
 - Decoupled layers
 - Server-side permission checks on every endpoint, identity from the session, denying by default
 - Unguessable public identifiers, with sequential keys kept internal
+- Queries exercised by a test checked against the real execution plan, with a table scan on an indexed column treated as a defect
 - Reuse and refactoring in backend type design
 - User review before adopting middleware
 
