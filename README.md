@@ -6,9 +6,9 @@ A set of Codex skills for guiding development practices, code style, architectur
 
 ## Overview
 
-本项目采用分层设计：通用规范作为基础，前端和后端规范按项目类型叠加使用。规范内容来自持续整理的个人开发习惯，并会随着实际使用继续演进。
+本项目采用分层设计：通用规范作为基础，其余规范沿两条轴叠加——按项目类型（前端、后端）和按生命周期阶段（测试、交付）。规范内容来自持续整理的个人开发习惯，并会随着实际使用继续演进。
 
-This project uses a layered structure: general standards provide the foundation, while frontend and backend standards are applied according to the project type. The rules are based on continuously collected development preferences and may evolve through future use.
+This project uses a layered structure: general standards provide the foundation, and the remaining standards are applied along two axes, by project type (frontend, backend) and by lifecycle stage (testing, delivery). The rules are based on continuously collected development preferences and may evolve through future use.
 
 ## Skills
 
@@ -17,7 +17,8 @@ This project uses a layered structure: general standards provide the foundation,
 通用开发规范，涵盖：
 
 - TypeScript 优先和 workspace 项目组织
-- 项目开始时确认用户身份并按身份决定提问范围
+- 项目启动时确认用户身份，新手和专业走两条提问路径
+- 启动最多一轮提问，先从仓库和系统里读取，读不到才问用户
 - 需求文档和必要的流程图
 - 前后端共享类型与泛型设计
 - 严格类型安全和 schema 校验
@@ -28,17 +29,18 @@ This project uses a layered structure: general standards provide the foundation,
 - 自动生成可扩展代码的索引
 - 从零创建项目时规划代码、文档和素材目录
 - 创建项目时询问版本库包含代码还是整个项目
-- 创建项目时询问包管理器并初始化 Git
+- 新建项目时初始化 Git，包管理器优先检测
 - 工作日志和项目说明在提交前更新
 - Git 提交和 Agent 协作约定
 - 提供选项时优先推荐用户本机已安装的选项
-- 业务逻辑不清晰时先持续追问
-- 不确定时先询问用户
+- 业务逻辑不清晰时持续追问，直到剩下的未知都可逆
+- 只对超出默认范围的不确定项询问用户
 
 General development standards covering:
 
 - TypeScript-first development and workspace organization
-- Identify the user and scope questions by role
+- Identify the user at kickoff, with separate question paths for beginners and professionals
+- At most one round of kickoff questions, inspecting the repository and system before asking
 - Requirements documents and necessary flowcharts
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation
@@ -49,12 +51,12 @@ General development standards covering:
 - Generated indexes for extensible code
 - Plan code, documentation, and assets directories for new projects
 - Ask whether the repository should contain the code or the entire project
-- Asking for a package manager and initializing Git for new projects
+- Initialize Git for new projects and inspect the package manager
 - Update work logs and project documentation before commits
 - Git commits and agent collaboration
 - Prioritizing options already installed on the user's machine
-- Keep asking until business logic is clear
-- Asking the user before making uncertain decisions
+- Keep asking until business logic is clear or the remaining unknowns are reversible
+- Asking only for decisions outside the stated defaults
 
 ### `frontend-development-standards`
 
@@ -98,23 +100,69 @@ Backend standards covering:
 - Reuse and refactoring in backend type design
 - User review before adopting middleware
 
+### `testing-standards`
+
+测试规范，涵盖：
+
+- 测试必须先被观察到失败才算成立
+- 按边界测试：外部输入、持久化、第三方适配层
+- 只在抽象层 mock
+- 修缺陷先写复现测试，并先在旧代码上失败
+- 需求验收标准与测试一一对应
+- 覆盖率只作排查工具，不作发布门槛
+- 面向 agent 的四条禁令
+- 唯一的验证入口命令
+
+Testing standards covering:
+
+- A test counts only after it has been observed to fail
+- Boundary coverage: external input, persistence, third-party adapters
+- Mocking only at the abstraction layer
+- Reproduce a defect in a test before fixing it
+- Acceptance criteria mapped one-to-one to tests
+- Coverage as a diagnostic, not a release gate
+- Four restrictions on agent behavior
+- A single verification entry command
+
+### `deployment-standards`
+
+交付规范，涵盖：
+
+- CI 只跑同一条验证命令
+- `main` 永远可部署
+- local、preview、production 三档环境
+- 迁移一律向后兼容，不停机
+- 回滚必须是一条命令，并在发布前演练过
+- 版本号与 changelog 从提交信息生成
+- 上线前必备的错误上报、业务日志和健康检查
+
+Deployment standards covering:
+
+- CI running the same single verification command
+- A `main` branch that is always deployable
+- local, preview, and production environments
+- Backward-compatible migrations without downtime
+- A single-command rollback, exercised before the release
+- Version numbers and changelogs generated from commits
+- Error reporting, business logging, and a health endpoint before launch
+
 ## Usage
 
-将 `development-standards` 作为基础 skill 使用；如果项目包含前端或后端工作，同时加载对应的专属 skill。
+将 `development-standards` 作为基础 skill 使用；其余 skill 按项目类型和生命周期阶段叠加加载。
 
-Use `development-standards` as the base skill. When working on frontend or backend code, also apply the corresponding specialized skill.
+Use `development-standards` as the base skill, then load additional skills by project type and lifecycle stage.
 
 ```text
-General project:
+Base, always loaded:
   development-standards
 
-Frontend project:
-  development-standards
+By project type:
   frontend-development-standards
-
-Backend project:
-  development-standards
   backend-development-standards
+
+By lifecycle stage:
+  testing-standards
+  deployment-standards
 ```
 
 ## Project Structure
@@ -127,7 +175,13 @@ skills/
 ├── frontend-development-standards/
 │   ├── SKILL.md
 │   └── agents/openai.yaml
-└── backend-development-standards/
+├── backend-development-standards/
+│   ├── SKILL.md
+│   └── agents/openai.yaml
+├── testing-standards/
+│   ├── SKILL.md
+│   └── agents/openai.yaml
+└── deployment-standards/
     ├── SKILL.md
     └── agents/openai.yaml
 ```

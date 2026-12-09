@@ -1,0 +1,3 @@
+interface:
+  display_name: "Testing Standards"
+  short_description: "Red-first tests, boundary coverage, no fake greens"

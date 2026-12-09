@@ -2,6 +2,15 @@
 
 ## 2026-12-09
 
+- Consolidated the kickoff questions into a single `Project Kickoff` section with two profiles: a beginner path that asks only what to build and states the stack with its replacement, and a professional path that asks four questions in one round.
+- Replaced the separate user-profile and communication-language questions with inspection: communication language, commit language, package manager, remote, and repository scope are read from the repository, the filesystem, and the conversation.
+- Deferred technology selection, middleware, multilingual support, and the push destination to the moment they are needed.
+- Added a stopping rule to business-logic clarification: stop once the remaining unknowns are reversible.
+- Narrowed `Do not make choices on the user's behalf` to a stated carve-out and defined reversibility as the boundary.
+
+- Added the `testing-standards` skill: red-first test acceptance, boundary coverage, mocking at the abstraction layer, reproduce-before-fix, acceptance criteria mapped to tests, coverage as a diagnostic, agent restrictions, and one verification entry command.
+- Added the `deployment-standards` skill: CI limited to the verification command, always-deployable `main`, local/preview/production environments, backward-compatible migrations, a single-command rollback exercised before release, generated versioning, and the observability minimum.
+- Split the standards along a second axis: project type (frontend, backend) and lifecycle stage (testing, delivery); updated the general skill's Related Skills section and the bilingual README accordingly.
 - Added the requirement to provide exactly two Design System example pages and wait for user confirmation before continuing UI design.
 - Added the new-project directory structure requirement for code, documentation, and assets.
 - Updated the bilingual README and synchronized the installed development standards skill.

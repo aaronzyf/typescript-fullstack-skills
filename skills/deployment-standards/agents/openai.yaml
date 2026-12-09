@@ -1,0 +1,3 @@
+interface:
+  display_name: "Deployment Standards"
+  short_description: "CI, environments, migrations, rollback, releases"
