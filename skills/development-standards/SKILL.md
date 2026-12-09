@@ -151,7 +151,7 @@ Decide the layout in this order: first what the framework or build tool requires
 - Its runtime dependencies are none, or plain-JS libraries that every environment can load. A database client, an HTTP library, or a UI framework makes it a defect.
 - CI builds every application — browser, native, and node — with the shared package in the dependency graph. The target that breaks shows which boundary leaked.
 - Shared types are the contract, not the internal model: request and response DTOs, shared domain enums, pure result types. ORM entities, annotated models, and server-only structures stay out, because anything here is visible to every client and couples table changes to client releases.
-- Design is not shared: UI components and design tokens belong to each application, because desktop web, mobile web, and React Native differ in interaction, density, and typography. Only a brand primitive that must be identical everywhere, such as a hex value or a font family, crosses projects.
+- Design never crosses projects, and neither does anything visual: the shared package is UI-agnostic. Colors, font families, spacing, and any brand primitive stay in each application's own design tokens. A hex value in `shared` is a defect even when it compiles.
 - The default answer to a new sharing request is no. Duplicate the code unless it is a data structure or a pure function.
 
 ## Generators

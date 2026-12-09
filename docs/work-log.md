@@ -10,7 +10,7 @@
 
 - Added `## Workspace Layout` to the general skill and narrowed the workspace bullet to one shared subproject. The shape is fixed: `apps/` plus exactly one `packages/shared` holding only data structures and pure utilities in `types/` and `utils/`.
 - Encoded the boundary as a compile test rather than a policy: `lib: ["ES2022"]`, no `DOM`, no `@types/node`, no React Native types. Anything that cannot build neutral is duplicated into the applications instead of shared, and CI builds browser, native, and node targets to keep the boundary honest.
-- Shared types are contracts, not the internal model: DTOs, domain enums, and pure result types in, ORM entities and server-only structures out. Design does not cross projects at all, except brand primitives such as a hex value or a font family; UI components and semantic tokens are per application.
+- Shared types are contracts, not the internal model: DTOs, domain enums, and pure result types in, ORM entities and server-only structures out. Design does not cross projects at all, and neither does anything visual: no hex values, font families, or brand primitives in `shared`, even though they compile. UI components and semantic tokens are per application.
 - Added `## Page Structure` to the frontend skill: one page per folder, an entry component that only composes, splitting into page-local components once the entry passes a screen or roughly 150 lines, names describing what the block shows, promotion only on the second page, and framework routing conventions first.
 
 ## 2026-12-09
