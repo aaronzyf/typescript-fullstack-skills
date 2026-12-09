@@ -16,6 +16,15 @@ Apply this skill together with [development-standards](../development-standards/
 - Keep styles tightly coupled to the component code. Do not place component-specific styles far away from the component implementation.
 - Prefer CSS in JS for styles that are specific to a component.
 
+## Page Structure
+
+- One page, one folder: the route, its entry component, its page-specific components, hooks, and types live together. Pages do not share a folder.
+- The entry component composes. It orders the sections, wires data and permissions, and passes props down. It does not hold a whole section's markup or a form's logic, and the page's structure should be visible at a glance.
+- Split when the entry stops fitting on one screen, around 150 lines, and sooner when a section gains its own state or interaction, when the same block appears twice, or when a section takes more props than a reader can hold.
+- Split into the page folder, named for what it shows: `order-summary`, `filter-bar`, never `section-one` or `part-a`.
+- A component used by one page stays with that page. When a second page uses it, move it up to the shared component layer.
+- Follow the framework's own rules first. Next.js fixes the route as `app/orders/[id]/page.tsx` and keeps page-private components in `_components/`; React Router, Vue, and SvelteKit each have their own layout. Use theirs instead of inventing another.
+
 ## Repeated Async State
 
 Do not manage repeated request state with excessive independent `useState` calls. When an async operation needs result, loading state, error state, and the ability to retry or submit again, extract a reusable Hook or equivalent abstraction.

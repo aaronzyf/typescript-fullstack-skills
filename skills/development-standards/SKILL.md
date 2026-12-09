@@ -12,7 +12,7 @@ Apply these rules to all development work. They assume a TypeScript stack on bot
 ## TypeScript and Project Organization
 
 - Use TypeScript whenever JavaScript is not necessary; use JavaScript only when a concrete constraint requires it, such as a tool, runtime, configuration format, or dependency that does not support TypeScript.
-- When a second package becomes independently buildable or deployable — an app, a server, a worker, or a CLI — organize the repository as a workspace, with a dedicated subproject for the type definitions shared by the frontend and backend.
+- When a second package becomes independently buildable or deployable — an app, a server, a worker, or a CLI — organize the repository as a workspace, with one shared subproject for the data structures and pure utilities used across projects.
 - When a workspace contains multiple projects, every script used by any child project also appears in the root-level `scripts` section, and a document at the project root explains the purpose of each script.
 - Adding, renaming, or removing a child script updates the root mirror in the same commit, and that change is recorded in the work log. A root script pointing at a subproject that no longer exists is a defect, not a leftover.
 - A root name mirrors one child command with the same semantics. An aggregate spanning every project carries a distinct name such as `test:all`, so a plain `test` never means two things.
@@ -142,6 +142,17 @@ Decide the layout in this order: first what the framework or build tool requires
 - When the frontend and the backend are separate deployables, follow the workspace layout the toolchain expects, such as `apps/web` and `apps/api` at the repository root.
 - When no framework or build tool owns the root, place the source under `code/<project-root>/` so that additional code directories can be added later without restructuring the repository root.
 - Create the remaining top-level directories from the start: a documentation directory, and an assets or materials directory when the project has such material. Do not scatter source files across the repository root.
+
+## Workspace Layout
+
+- Keep exactly one shared package, `packages/shared`. It holds only data structures and pure utilities: DTOs, interfaces, domain enums, money, dates, identifiers, validation, and formatting.
+- Organize it internally as `types/` and `utils/`. Do not split it into several packages: both halves are plain JavaScript with no environment dependency, so separate release cadence and separate dependencies buy nothing.
+- The shared package compiles neutral: `lib: ["ES2022"]`, no `DOM`, no `@types/node`, no React Native types. `window`, `process`, and `fs` must fail the build; that failure is the boundary.
+- Its runtime dependencies are none, or plain-JS libraries that every environment can load. A database client, an HTTP library, or a UI framework makes it a defect.
+- CI builds every application — browser, native, and node — with the shared package in the dependency graph. The target that breaks shows which boundary leaked.
+- Shared types are the contract, not the internal model: request and response DTOs, shared domain enums, pure result types. ORM entities, annotated models, and server-only structures stay out, because anything here is visible to every client and couples table changes to client releases.
+- Design is not shared: UI components and design tokens belong to each application, because desktop web, mobile web, and React Native differ in interaction, density, and typography. Only a brand primitive that must be identical everywhere, such as a hex value or a font family, crosses projects.
+- The default answer to a new sharing request is no. Duplicate the code unless it is a data structure or a pure function.
 
 ## Generators
 

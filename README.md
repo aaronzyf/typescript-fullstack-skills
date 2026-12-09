@@ -32,6 +32,7 @@ It does not cover:
 General development standards covering:
 
 - TypeScript full-stack as the premise, switching to a workspace once a second independently buildable or deployable package appears
+- One shared package for data structures and pure functions, neutral across browser, native, and node, with UI components and design tokens kept per application
 - Formatting owned by Prettier and lint rules by ESLint, not restated in prose
 - Staged files formatted automatically before each commit, with ESLint inside the verification command
 - Identify the user at kickoff, with separate question paths for beginners and professionals
@@ -64,6 +65,7 @@ General development standards covering:
 Frontend standards covering:
 
 - Separation of UI and business components
+- One page per folder with a composing entry component, splitting into page-local components as it grows
 - Parent-child component design and reuse
 - Co-located component styles with CSS in JS
 - Accessibility: real interactive elements, labels, keyboard reach, visible focus
