@@ -71,7 +71,7 @@ Frontend standards covering:
 - Abstraction of repeated async request state
 - Context Provider composition
 - Design System first: semantic tokens defined for both Light and Dark modes
-- Two example pages covering both modes: confirmation blocks the professional path, while the beginner path continues unless the user objects
+- Design System as a real in-app route: Foundations, a state matrix for every component, and two example pages on mock data, specified in `references/ui-design.md`
 - Light Mode and Dark Mode are both required, never added after the fact
 - Asking about multilingual support
 - Rendering strategies for consumer-facing and internal products
@@ -143,7 +143,8 @@ skills/
 │   └── agents/openai.yaml
 ├── frontend-development-standards/
 │   ├── SKILL.md
-│   └── agents/openai.yaml
+│   ├── agents/openai.yaml
+│   └── references/ui-design.md
 ├── backend-development-standards/
 │   ├── SKILL.md
 │   └── agents/openai.yaml

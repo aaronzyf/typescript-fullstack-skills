@@ -83,7 +83,7 @@ def check_skill(directory):
         elif PLACEHOLDER in short.group(1):
             fail(f"{name}: short_description still contains placeholder text")
 
-    for target in re.findall(r"\]\((\.\./[^)]+\.md)\)", body):
+    for target in re.findall(r"\]\(((?:\.\./|references/)[^)]+\.md)\)", body):
         resolved = (skill.parent / target).resolve()
         if not resolved.is_file():
             fail(f"{name}: link {target} does not resolve")

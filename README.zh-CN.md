@@ -71,7 +71,7 @@
 - 异步请求状态抽象
 - Context Provider 聚合
 - Design System 先行：语义 token 层同时定义 Light/Dark 两套取值
-- 提供两个示例页覆盖双主题：专业用户确认后继续，新手展示后默认继续
+- Design System 做成应用内真实页面：基础令牌、每个组件的状态矩阵、两个 mock 数据示例页，规格见 `references/ui-design.md`
 - Light Mode 和 Dark Mode 必须都做，不做事后补加
 - 多语言需求先询问用户
 - C 端和内部产品的渲染策略
@@ -143,7 +143,8 @@ skills/
 │   └── agents/openai.yaml
 ├── frontend-development-standards/
 │   ├── SKILL.md
-│   └── agents/openai.yaml
+│   ├── agents/openai.yaml
+│   └── references/ui-design.md
 ├── backend-development-standards/
 │   ├── SKILL.md
 │   └── agents/openai.yaml

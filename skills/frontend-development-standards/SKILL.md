@@ -44,16 +44,13 @@ When many Context Providers are required, do not write a large deeply nested JSX
 
 ## Design System
 
-Before designing the full frontend UI:
+Read [`references/ui-design.md`](references/ui-design.md) before starting interface work. It holds the specification: what the Design System pages contain, how component states are shown, and what the example pages prove.
 
-1. Define semantic color tokens instead of literal colors: surface, elevated surface, text, muted text, border, primary, destructive, and the states of each.
-2. Every token carries a value in both Light Mode and Dark Mode. A token that exists in only one mode is an unfinished token.
-3. Components reference tokens only. A literal color inside a component is a defect, not a style choice.
-4. Check contrast in both modes against the same floor before building pages.
-5. Provide exactly two example pages that demonstrate the Design System in both modes.
-6. Ask the user to evaluate the two example pages.
-7. On the professional path, wait for confirmation before the next design step.
-8. On the beginner path, show the two pages with a one-sentence explanation of the layout and color decisions, then continue unless the user objects. A beginner is not asked to approve something they cannot evaluate.
+- Both Light Mode and Dark Mode are built at the Design System stage, before the first page. Retrofitting the second mode is the main source of theme defects.
+- Components reference semantic tokens only. A literal color inside a component is a defect, not a style choice.
+- Contrast is checked in both modes against the same floor before pages are built.
+- The example pages render from mock data typed against the domain types, not from the backend.
+- The pages are the review target: the professional path waits for confirmation, the beginner path continues unless the user objects.
 
 ## Localization
 
