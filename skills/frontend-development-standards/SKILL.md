@@ -44,24 +44,16 @@ When many Context Providers are required, do not write a large deeply nested JSX
 
 ## Design System
 
-Before designing the full frontend UI, build the Design System as a real route in the application, not as a static document. It has four pages at minimum:
+Before designing the full frontend UI:
 
-1. Foundations: one page holding the token set — semantic colors in both modes, type families, sizes, line heights, and weights, the spacing scale, radius, elevation, breakpoints, and motion.
-2. Components: each component in every state it can take — default, hover, focus-visible, pressed, disabled, loading, error, and empty where it applies — across its sizes and variants, in both themes.
-3. Two example pages: realistic compositions built only from those tokens and components, such as a list with its detail view and a form with settings.
-
-Rules for these pages:
-
-- Define semantic color tokens instead of literal colors: surface, elevated surface, text, muted text, border, primary, destructive, and the states of each.
-- Every token carries a value in both Light Mode and Dark Mode. A token that exists in only one mode is an unfinished token.
-- Components reference tokens only. A literal color inside a component is a defect, not a style choice.
-- Check contrast in both modes against the same floor before building pages.
-- The pages import the same tokens and components as production. A palette that exists only in a document is decoration.
-- A component or token added to the system appears on these pages in the same change, with all of its states. A state that interaction cannot reach gets a control that forces it.
-- Every interactive state shows a visible focus ring, and every component shows its disabled, loading, and error appearance, not only its happy path.
-- Ask the user to evaluate the pages.
-- On the professional path, wait for confirmation before the next design step.
-- On the beginner path, show the pages with a one-sentence explanation of the layout and color decisions, then continue unless the user objects. A beginner is not asked to approve something they cannot evaluate.
+1. Define semantic color tokens instead of literal colors: surface, elevated surface, text, muted text, border, primary, destructive, and the states of each.
+2. Every token carries a value in both Light Mode and Dark Mode. A token that exists in only one mode is an unfinished token.
+3. Components reference tokens only. A literal color inside a component is a defect, not a style choice.
+4. Check contrast in both modes against the same floor before building pages.
+5. Provide exactly two example pages that demonstrate the Design System in both modes.
+6. Ask the user to evaluate the two example pages.
+7. On the professional path, wait for confirmation before the next design step.
+8. On the beginner path, show the two pages with a one-sentence explanation of the layout and color decisions, then continue unless the user objects. A beginner is not asked to approve something they cannot evaluate.
 
 ## Localization
 
