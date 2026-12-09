@@ -59,3 +59,4 @@
 - Rewrote the generated-index rule as an extension-point contract: each implementation behind one shared interface, a new implementation costs one file and no central registry edit, the index built by the build tool's scan or a generation script inside verification, the generated file never edited by hand, and shared code never branching on the implementation type.
 - Extended the no-type-branching rule beyond `switch` to any conditional on the implementation type, including ternaries and `includes` lists, and added the design test: a new implementation touches one new directory and nothing else, now also a self-check item.
 - Retitled the README to `TypeScript Full-Stack Development Standards` so the scope reads from the title, and dropped the duplicate scope clause from the opening sentence.
+- Renamed the repository to `typescript-fullstack-skills` so the name states the scope and the artifact type; the old URL redirects to the new one.
