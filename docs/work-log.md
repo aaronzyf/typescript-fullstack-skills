@@ -37,3 +37,4 @@
 - Added an Accessibility section to the frontend standards and moved client-side permission checks into it as a cosmetic-only measure.
 - Added a comment-currency rule: a behavior change rewrites the comment in the same change and regenerates the documentation.
 - Added lockfile and dependency-audit requirements to the CI scope in the deployment standards.
+- Added an Exposed Identifiers section to the backend standards: no guessable identifiers in APIs, URLs, filenames, or exports; sequential keys stay internal while a random public identifier is exposed; human-readable numbers carry a cryptographic random suffix; internal identifiers are not echoed back; and an unguessable identifier never substitutes for the permission check.

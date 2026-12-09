@@ -24,6 +24,14 @@ Apply this skill together with [development-standards](../development-standards/
 - Scope data queries by the principal at the data layer, so a forgotten check cannot return another principal's rows.
 - Record authorization denials as security events carrying the principal and the resource, not as generic errors.
 
+## Exposed Identifiers
+
+- Never expose a guessable identifier in an API, a URL, a filename, or an export: no auto-increment keys, no timestamps, no sequential numbering.
+- Keep the sequential primary key internal for indexing and joins, and expose a separate public identifier that is unique, indexed, and unguessable. Use UUIDv7 or an equivalent with at least 64 bits of randomness.
+- An identifier a human reads, such as an order or invoice number, carries a readable prefix, a date segment, and at least thirteen base32 characters of randomness from a cryptographic source. Do not use `Math.random()`.
+- Do not echo internal identifiers in error messages, in responses to clients, in pagination cursors, or in uploaded file names.
+- An unguessable identifier reduces enumeration. It never replaces the permission check: authorization is decided by the principal's relationship to the record.
+
 ## Refactoring Backend Types
 
 When backend type designs begin to repeat or a second similar data shape appears, refactor the original design by extracting the shared structure and expressing the differences through a shared abstraction or generics.

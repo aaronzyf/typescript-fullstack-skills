@@ -107,6 +107,7 @@ Frontend standards covering:
 - 可水平扩展的单体应用
 - 各层级解耦
 - 权限在服务端逐个端点判定，身份取自会话，默认拒绝
+- 对外标识不可推测，自增主键只作内部使用
 - 后端类型设计中的复用和重构
 - 中间件建议交由用户裁决
 
@@ -115,6 +116,7 @@ Backend standards covering:
 - Horizontally scalable monoliths
 - Decoupled layers
 - Server-side permission checks on every endpoint, identity from the session, denying by default
+- Unguessable public identifiers, with sequential keys kept internal
 - Reuse and refactoring in backend type design
 - User review before adopting middleware
 
