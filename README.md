@@ -24,8 +24,9 @@ This project uses a layered structure: general standards provide the foundation,
 - 发现复用模式后的及时重构
 - 函数级注释与双版本文档
 - 自动生成可扩展代码的索引
-- 新建项目时初始化 Git 并询问代码推送位置
+- 创建项目时询问包管理器并初始化 Git
 - Git 提交和 Agent 协作约定
+- 提供选项时优先推荐用户本机已安装的选项
 - 不确定时先询问用户
 
 General development standards covering:
@@ -38,8 +39,9 @@ General development standards covering:
 - Timely refactoring when reusable patterns emerge
 - Function-level comments and two documentation versions
 - Generated indexes for extensible code
-- Git initialization for new projects and asking where to push code
+- Asking for a package manager and initializing Git for new projects
 - Git commits and agent collaboration
+- Prioritizing options already installed on the user's machine
 - Asking the user before making uncertain decisions
 
 ### `frontend-development-standards`

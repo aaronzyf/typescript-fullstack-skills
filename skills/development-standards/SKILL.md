@@ -72,8 +72,9 @@ Apply the same approach to frontend components, backend type design, and functio
 
 Before starting a project, ask the user which language they want to use for communication. After the user chooses a language, use that language for all subsequent questions.
 
-## Project Repository Initialization
+## Project Initialization
 
+- When creating a new project, ask the user which package manager to use.
 - When creating a new project, initialize a local Git repository at the same time.
 - Ask the user where the code should be pushed before configuring a remote repository or pushing the code.
 
@@ -87,6 +88,7 @@ Before starting a project, ask the user which language they want to use for comm
 
 ## Decisions
 
+- When presenting options to the user, prioritize options that are already installed on the user's machine.
 - Do not make choices on the user's behalf.
 - For technology selection, middleware selection, implementation alternatives, or any other decision that cannot be determined from the existing rules and context, ask the user what to do before continuing.
 
