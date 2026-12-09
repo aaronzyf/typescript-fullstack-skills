@@ -27,3 +27,4 @@
 - Moved the multilingual question out of Theme Modes into its own Localization section.
 - Made the Design System confirmation profile-aware: confirmation blocks the professional path, while the beginner path shows the pages with a one-sentence explanation and continues unless the user objects.
 - Added a formatting and linting section: Prettier owns formatting, ESLint owns lint rules, naming follows the surrounding code, one root configuration with no per-project overrides, staged files formatted by a pre-commit hook, and no `--no-verify` or inline rule disabling to force a commit through.
+- Replaced the absolute `Do not invent additional conventions` rule with a governance rule: uncovered situations use the reversibility rule, and a gap that repeats is written into this file and recorded in the work log instead of being applied silently.

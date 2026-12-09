@@ -7,7 +7,7 @@ metadata:
 
 # Development Standards
 
-Apply these rules to all development work. Do not invent additional conventions. When a decision cannot be determined from these rules, the project context, or an explicit user instruction, apply the rule in `Decisions`: a reversible decision uses the common default and is stated in one sentence, and anything else is asked before proceeding.
+Apply these rules to all development work. When a situation is not covered by these rules, apply the reversibility rule in `Decisions` instead of inventing a new convention. If the same gap appears repeatedly, add the convention to this file and record it in the work log rather than applying it silently. A reversible decision uses the common default and is stated in one sentence; anything else is asked before proceeding.
 
 ## TypeScript and Project Organization
 
