@@ -53,7 +53,7 @@ General development standards covering:
 - Ask whether the repository should contain the code or the entire project
 - Initialize Git for new projects and inspect the package manager
 - Update work logs and documentation before a push, a pull request, or a merge
-- Git commits and agent collaboration
+- Git commits split by intent and revertible alone, with every green verification a commit point
 - Prioritizing options already installed on the user's machine
 - Keep asking until business logic is clear or the remaining unknowns are reversible
 - Asking only for decisions outside the stated defaults

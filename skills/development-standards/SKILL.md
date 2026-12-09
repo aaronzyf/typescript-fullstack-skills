@@ -161,7 +161,8 @@ Decide the layout in this order: first what the framework or build tool requires
 
 ## Git Commits and Collaboration
 
-- Commit promptly rather than accumulating unrelated work in one large commit.
+- A commit carries one intent and can be reverted on its own. If reverting it would also undo an unrelated change, it was two commits.
+- Every verification that turns green is a commit point. A red working tree stays in the working directory and does not enter history.
 - Use Conventional Commits, in the language found in `git log`; ask only when the repository has no commits.
 - Ask the single-agent or multi-agent choice in the kickoff round, defaulting to a single agent when the user has no preference.
 - When several agents work in parallel, each owns a functional area on its own branch, and the branches merge into the main branch.
