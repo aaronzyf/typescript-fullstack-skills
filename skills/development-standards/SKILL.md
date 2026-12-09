@@ -7,12 +7,12 @@ metadata:
 
 # Development Standards
 
-Apply these rules to all development work. When a situation is not covered, apply the reversibility rule in `Decisions` rather than inventing a convention; if the same gap keeps recurring, write the convention into this file and record it in the work log. A reversible decision takes the common default and is stated in one sentence; anything else is asked before proceeding.
+Apply these rules to all development work. They assume a TypeScript stack on both the frontend and the backend; work in another language follows that language's own conventions, and these rules are not translated into it. When a situation is not covered, apply the reversibility rule in `Decisions` rather than inventing a convention; if the same gap keeps recurring, write the convention into this file and record it in the work log. A reversible decision takes the common default and is stated in one sentence; anything else is asked before proceeding.
 
 ## TypeScript and Project Organization
 
 - Use TypeScript whenever JavaScript is not necessary; use JavaScript only when a concrete constraint requires it, such as a tool, runtime, configuration format, or dependency that does not support TypeScript.
-- When the entire technology stack is centered on TypeScript, organize multiple projects as a workspace, with a dedicated subproject for the type definitions shared by the frontend and backend.
+- When a second package becomes independently buildable or deployable — an app, a server, a worker, or a CLI — organize the repository as a workspace, with a dedicated subproject for the type definitions shared by the frontend and backend.
 - When a workspace contains multiple projects, every script used by any child project also appears in the root-level `scripts` section, and a document at the project root explains the purpose of each script.
 - Adding, renaming, or removing a child script updates the root mirror in the same commit, and that change is recorded in the work log. A root script pointing at a subproject that no longer exists is a defect, not a leftover.
 - A root name mirrors one child command with the same semantics. An aggregate spanning every project carries a distinct name such as `test:all`, so a plain `test` never means two things.

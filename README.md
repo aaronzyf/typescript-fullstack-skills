@@ -6,9 +6,9 @@ A set of Codex skills for guiding development practices, code style, architectur
 
 ## Overview
 
-本项目采用分层设计：通用规范作为基础，其余规范沿两条轴叠加——按项目类型（前端、后端）和按生命周期阶段（测试、交付）。规范内容来自持续整理的个人开发习惯，并会随着实际使用继续演进。
+本项目采用分层设计：通用规范作为基础，其余规范沿两条轴叠加——按项目类型（前端、后端）和按生命周期阶段（测试、交付）。规范面向 TypeScript 全栈项目，其他语言不在这个体系的范围内。规范内容来自持续整理的个人开发习惯，并会随着实际使用继续演进。
 
-This project uses a layered structure: general standards provide the foundation, and the remaining standards are applied along two axes, by project type (frontend, backend) and by lifecycle stage (testing, delivery). The rules are based on continuously collected development preferences and may evolve through future use.
+This project uses a layered structure: general standards provide the foundation, and the remaining standards are applied along two axes, by project type (frontend, backend) and by lifecycle stage (testing, delivery). The standards target TypeScript full-stack projects; other languages are outside this system. The rules are based on continuously collected development preferences and may evolve through future use.
 
 ## Skills
 
@@ -16,7 +16,7 @@ This project uses a layered structure: general standards provide the foundation,
 
 通用开发规范，涵盖：
 
-- TypeScript 优先和 workspace 项目组织
+- TypeScript 全栈为前提，出现第二个可独立构建或部署的包即转 workspace
 - 格式交给 Prettier、检查交给 ESLint，不在散文里约定风格
 - 提交前对暂存文件自动格式化，ESLint 纳入统一验证命令
 - 项目启动时确认用户身份，新手和专业走两条提问路径
@@ -44,7 +44,7 @@ This project uses a layered structure: general standards provide the foundation,
 
 General development standards covering:
 
-- TypeScript-first development and workspace organization
+- TypeScript full-stack as the premise, switching to a workspace once a second independently buildable or deployable package appears
 - Formatting owned by Prettier and lint rules by ESLint, not restated in prose
 - Staged files formatted automatically before each commit, with ESLint inside the verification command
 - Identify the user at kickoff, with separate question paths for beginners and professionals
