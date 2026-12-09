@@ -41,18 +41,25 @@ Apply these rules to all development work. When a situation is not covered by th
 - All data types shared between frontend and backend must remain connected and consistent.
 - When a field type already exists on an object, derive that field's type through type computation instead of repeating its primitive type elsewhere. For example, reuse the computed type of `Key` rather than declaring `string` again.
 - When related data shapes share most fields but differ in a few fields, extract the shared structure and use generics for the differences. Do not define multiple complete duplicate types.
-- When a value is limited to a fixed set of possible values, represent that set with an enum.
+- When a value is limited to a fixed set of possible values, define the set once as a single source of truth and derive the type from it. Use an `as const` object with a derived union type. Do not use a TypeScript `enum`, which carries runtime semantics and cannot be erased.
+
+```ts
+const OrderStatus = { Pending: 'pending', Paid: 'paid' } as const;
+type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+```
+
 - Use strict type safety throughout the project.
-- Do not use chained optional access such as `a?.b?.c` merely for convenience. Handle object structure and existence explicitly.
 - Avoid `any` unless it is truly necessary.
 - If a dependency does not export type definitions and no matching `@types` package exists, do not use `any` as a shortcut. Read the dependency's documentation and write accurate type definitions based on its actual API and data structures.
-- Add comments at function-level granularity throughout the codebase.
+- Document every function at its declaration: one sentence on what it does and when to use it, plus parameters and return value when the types alone do not make them clear. The comment is the source of truth for the generated API documentation. Never write API documentation by hand or from memory; generate it from these comments with the project's documentation tool, and build that documentation in CI.
+- Inside a function body, comment only what the code cannot say: an ordering requirement, the origin of a magic value, or a workaround and the defect it avoids.
 
 ## Documentation
 
 - Keep one `README.md` at the repository root as the description of the project: what it is, how to build it, how to run verification, and how it is released.
 - Humans and agents read the same README. Do not maintain a second version structured for AI consumption. A second copy drifts, and a drifted copy is read by the next agent as an instruction.
 - Keep an architecture note and decision records under `docs/` when they are needed. Do not create them as a required scaffold.
+- API documentation is generated from function comments. Do not keep a hand-written API reference, and do not let an agent write one from memory.
 
 ## Requirements Before Implementation
 
@@ -78,7 +85,7 @@ Apply these rules to all development work. When a situation is not covered by th
 - Group every module's public exports strictly.
 - Callers must use the grouped public entry point instead of importing and calling isolated functions directly.
 - For example, order APIs should be exposed as `RestApi.Orders.getList`, not as a standalone `getList()` export.
-- The grouping may use a TypeScript `namespace` or any other implementation that provides the same access structure and restriction.
+- The grouping is implemented with a plain object or a module re-export such as `export * as Orders from './orders'`. Do not use a TypeScript `namespace`, which carries runtime semantics and is not ESM.
 
 ## Generated Indexes for Extensible Code
 

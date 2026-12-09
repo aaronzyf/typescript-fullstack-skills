@@ -27,7 +27,8 @@ This project uses a layered structure: general standards provide the foundation,
 - 可替换基础能力与环境 API 的抽象
 - 模块导出分组
 - 发现复用模式后的及时重构
-- 函数级注释
+- 每个函数都有注释，API 文档由注释生成，不手写
+- 固定取值集合用 as const 对象加联合类型，不用 enum
 - 一份 README 同时服务人和 agent，不维护双版本文档
 - 自动生成可扩展代码的索引
 - 从零创建项目时规划代码、文档和素材目录，布局先服从框架约定
@@ -52,7 +53,8 @@ General development standards covering:
 - Abstractions for replaceable infrastructure and environment APIs
 - Grouped module exports
 - Timely refactoring when reusable patterns emerge
-- Function-level comments
+- A comment on every function, with API documentation generated from those comments
+- Fixed value sets defined as `as const` objects with union types, not enums
 - A single README serving both humans and agents, with no separate AI version
 - Generated indexes for extensible code
 - Plan code, documentation, and assets directories for new projects, with framework layout taking precedence
