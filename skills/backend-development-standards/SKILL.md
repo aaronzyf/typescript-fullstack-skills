@@ -16,6 +16,24 @@ Apply this skill together with [development-standards](../development-standards/
 - Create a new module, provider, or resource with the framework's generator — `nest g module`, `nest g resource`, or the equivalent — never by hand. The generator produces the directory shape and the registration the framework expects; review the output and delete the parts the change does not use.
 - Place replaceable infrastructure and third-party capabilities behind interfaces or other explicit abstraction boundaries, following the general development standards.
 
+## Errors
+
+- Define one error taxonomy per project and map it to one response shape at the API edge. Do not leak stack traces, queries, upstream messages, or internal identifiers to a client.
+- Keep one catalog file holding every code with its HTTP status and its parameter names. It holds no user-facing text and no translations: the client resolves the message from its own language pack by the code.
+- Codes are stable identifiers, never reused and never recycled. A retired code stays in the catalog marked retired rather than reassigned to another failure.
+- Parameters are typed, so a missing value is a compile error rather than `undefined` inside a message.
+- Log the code and its parameters, never a rendered sentence. Clients branch on the code, never on text.
+
+## Business Errors and Defects
+
+- Keep two roots: a business error is an expected outcome and part of the contract; a defect is a broken invariant, a bug, or a misconfiguration.
+- A business error returns 4xx with a stable code and typed parameters. Its code is in the catalog, it is logged at info level, and clients branch on it.
+- A defect returns 500 with a generic message and a request id. It is never registered in the catalog, never translated, never leaks its reason to the client, and is logged at error level with a stack and the request id so it pages someone.
+- Do not convert a defect into a business error. Wrapping a `TypeError` as "invalid input" hides the bug for as long as the code lives.
+- Input-validation failures are business errors, converted at the boundary. A raw exception must not cross into business logic.
+- Throw defects through an assertion helper such as `assertInvariant(condition, reason, context)`, not a hand-written `if (!x) throw new Error(...)`.
+- Dispatch on the error class at the API edge, never on a code prefix or an HTTP status.
+
 ## Authorization
 
 - Every endpoint checks permission on the server, whatever the client already checked. Hiding a control in the interface is not a permission check.

@@ -40,7 +40,7 @@ General development standards covering:
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation
 - Errors that are never swallowed, with structured log fields
-- Error codes and messages registered in one catalog, with business errors and defects kept apart
+- Error codes with typed parameters, resolved to text by the consumer, never by matching a message string
 - Abstractions for replaceable infrastructure and environment APIs
 - Grouped module exports
 - Timely refactoring when reusable patterns emerge
@@ -67,6 +67,7 @@ Frontend standards covering:
 - Parent-child component design and reuse
 - Co-located component styles with CSS in JS
 - Accessibility: real interactive elements, labels, keyboard reach, visible focus
+- Error text resolved by code from the UI language pack, never by matching message text
 - Abstraction of repeated async request state
 - Context Provider composition
 - Design System first: semantic tokens defined for both Light and Dark modes
@@ -81,6 +82,7 @@ Backend standards covering:
 
 - Horizontally scalable monoliths
 - New modules and resources created by the framework's generator, not hand-assembled files
+- An error catalog holding only codes, statuses, and parameters, with business errors and defects kept apart
 - Decoupled layers
 - Server-side permission checks on every endpoint, identity from the session, denying by default
 - Unguessable public identifiers, with sequential keys kept internal

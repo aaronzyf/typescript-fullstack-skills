@@ -72,28 +72,9 @@ type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
 
 - Never swallow an error. A `catch` block either handles it, adds context and rethrows it, or records it and returns an explicit failure. `catch {}` and `catch (error) { console.log(error) }` are defects.
 - Every error crossing a boundary carries context: the operation that failed and the identifiers needed to find it. Do not throw bare strings.
-- Define one error taxonomy per project and map it to one response shape at the API edge. Do not leak stack traces, queries, or upstream messages to a client.
 - A failed operation must be distinguishable from an empty result. Returning `null`, `[]`, or `undefined` for a failure hides it from the caller.
 - Log once, where the error is handled, never at every layer it passes through. Use structured fields — operation, entity identifier, outcome, duration — and never log secrets, tokens, or personal data.
-
-## Error Identity and Messages
-
-- An error's identity is its code; the message is a rendering. Business code throws an application error carrying a code and typed parameters, never `new Error('prose')`.
-- Register every code in one catalog file: the number, the HTTP status, the parameter names, and the text in each language. The catalog is the only place that relationship is maintained.
-- Generate the locale bundles from the catalog inside the verification command. Never edit a generated bundle by hand; a difference fails verification. A single-language project generates nothing and keeps the one file.
-- Log the code and its parameters, never the translated text. Clients branch on the code, never on the message.
-- Codes are never reused or recycled. A retired code stays in the catalog marked retired instead of being reassigned to a different failure.
-- Parameters are typed, so a missing value is a compile error rather than `undefined` inside a sentence.
-
-## Business Errors and Defects
-
-- Keep two roots: a business error is an expected outcome and part of the contract; a defect is a broken invariant, a bug, or a misconfiguration.
-- A business error returns 4xx with a stable code, a parameterized message, and a translation. It is registered in the catalog, logged at info level, and clients may branch on its code.
-- A defect returns 500 with a generic message and a request id. It is never translated, never registered in the catalog, never leaks its reason to the client, and is logged at error level with a stack and the request id so it pages someone.
-- Do not convert a defect into a business error. Wrapping a `TypeError` as "invalid input" hides the bug for as long as the code lives.
-- Input-validation failures are business errors, converted at the boundary. A raw exception must not cross into business logic.
-- Throw defects through an assertion helper such as `assertInvariant(condition, reason, context)`, not a hand-written `if (!x) throw new Error(...)`.
-- Dispatch on the error class at the API edge, never on a code prefix or an HTTP status.
+- An error carries a stable code and typed parameters. The producer sends the code; the consumer resolves the text from its own language pack. Nobody branches on a message string.
 
 ## Abstraction Boundaries
 

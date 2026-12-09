@@ -28,6 +28,11 @@ const { loading, result: auth, commit } = useCallPromise(
 );
 ```
 
+## Error Messages
+
+- Branch on the error code returned by the API, never on the message text. Text changes with the language, and matching it makes the branch break on a translation.
+- Resolve the sentence from the UI language pack by the code, such as `error.<CODE>`, passing the parameters the response carried. A missing entry is a defect; a typed key set turns it into a compile error.
+
 ## Provider Composition
 
 When many Context Providers are required, do not write a large deeply nested JSX block. Aggregate the providers as an ordered array and compose them with a reusable provider aggregation method, such as a `reduceRight` implementation that passes the accumulated child to each provider.
