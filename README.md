@@ -27,7 +27,7 @@ This project uses a layered structure: general standards provide the foundation,
 - 发现复用模式后的及时重构
 - 函数级注释与双版本文档
 - 自动生成可扩展代码的索引
-- 从零创建项目时规划代码、文档和素材目录
+- 从零创建项目时规划代码、文档和素材目录，布局先服从框架约定
 - 创建项目时询问版本库包含代码还是整个项目
 - 新建项目时初始化 Git，包管理器优先检测
 - 工作日志和项目说明在提交前更新
@@ -49,7 +49,7 @@ General development standards covering:
 - Timely refactoring when reusable patterns emerge
 - Function-level comments and two documentation versions
 - Generated indexes for extensible code
-- Plan code, documentation, and assets directories for new projects
+- Plan code, documentation, and assets directories for new projects, with framework layout taking precedence
 - Ask whether the repository should contain the code or the entire project
 - Initialize Git for new projects and inspect the package manager
 - Update work logs and project documentation before commits

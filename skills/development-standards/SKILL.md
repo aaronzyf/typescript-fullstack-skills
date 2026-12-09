@@ -113,9 +113,13 @@ Technology selection, middleware, multilingual support, and the push destination
 
 ## New Project Directory Structure
 
-When creating a project from scratch, do not place source files directly at the project root. Create the related top-level directories together, including a dedicated code directory, a documentation directory, and an assets or materials directory as needed.
+Decide the layout in this order: first what the framework or build tool requires, then these rules.
 
-Place the source code inside a project-specific root directory nested under the dedicated code directory, such as `code/<project-root>/`. This leaves room for additional code directories in the future without restructuring the project root.
+- When a framework or build tool defines the project root, keep the source where that tool expects it. Do not move it into `code/` to satisfy a convention. A Next.js application, for example, keeps `app/`, `public/`, and its configuration files at its own root.
+- A full-stack Next.js project is one framework root. Do not split it into a frontend directory and a backend directory merely because both kinds of code exist. Split only when the two parts are built and deployed separately.
+- When the frontend and the backend are separate deployables, follow the workspace layout the toolchain expects, such as `apps/web` and `apps/api` at the repository root.
+- When no framework or build tool owns the root, place the source under `code/<project-root>/` so that additional code directories can be added later without restructuring the repository root.
+- Create the remaining top-level directories together from the start: a documentation directory, and an assets or materials directory when the project has such material. Do not scatter source files across the repository root.
 
 ## Project Initialization
 

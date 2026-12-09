@@ -2,6 +2,8 @@
 
 ## 2026-12-09
 
+- Reworked the new-project directory rule: the framework or build tool decides the layout first, and `code/<project-root>/` applies only when no framework owns the root. A full-stack Next.js project stays a single framework root, and frontend/backend separate deployables use the toolchain's workspace layout.
+
 - Consolidated the kickoff questions into a single `Project Kickoff` section with two profiles: a beginner path that asks only what to build and states the stack with its replacement, and a professional path that asks four questions in one round.
 - Replaced the separate user-profile and communication-language questions with inspection: communication language, commit language, package manager, remote, and repository scope are read from the repository, the filesystem, and the conversation.
 - Deferred technology selection, middleware, multilingual support, and the push destination to the moment they are needed.
