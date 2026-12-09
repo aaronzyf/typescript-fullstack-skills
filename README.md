@@ -154,6 +154,7 @@ Testing standards covering:
 - local、preview、production 三档环境
 - 迁移一律向后兼容，不停机
 - 回滚必须是一条命令，并在发布前演练过
+- 上线只从打过 tag 的提交部署，tag 即线上版本的存档
 - 版本号与 changelog 从提交信息生成
 - 上线前必备的错误上报、业务日志和健康检查
 
@@ -165,6 +166,7 @@ Deployment standards covering:
 - local, preview, and production environments
 - Backward-compatible migrations without downtime
 - A single-command rollback, exercised before the release
+- Production deploys only from tagged commits, with the tag acting as the archive of what is live
 - Version numbers and changelogs generated from commits
 - Error reporting, business logging, and a health endpoint before launch
 
@@ -230,6 +232,10 @@ A symbolic link keeps the installed copy identical to this repository, so an edi
 `python3 scripts/validate_skills.py` 检查 frontmatter、`agents/openai.yaml`、skill 之间的相对链接，以及 README 是否覆盖每个 skill。CI 在每次 push 和 pull request 时运行它。
 
 `python3 scripts/validate_skills.py` checks frontmatter, the companion `agents/openai.yaml`, relative links between skills, and whether the README mentions every skill. CI runs it on every push and pull request.
+
+## License
+
+MIT © 2026 aaronzyf. See [LICENSE](LICENSE).
 
 ## Language
 

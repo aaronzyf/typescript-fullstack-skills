@@ -44,3 +44,5 @@
 - Added a Task Self-Check section to the general standards: nine checks run before reporting a task as done, covering verification, tests, input validation, swallowed errors, authorization, identifiers, comment currency, documentation freshness, and silently invented conventions.
 - Moved the documentation build inside the verification command, so the API documentation is generated on every run and a comment that no longer builds fails verification.
 - Compressed the general standards from 217 to 177 lines without dropping a rule: merged repeated expressions, folded Project Initialization and business-logic clarification into their neighbouring sections, and cut duplicated API-documentation wording.
+- Licensed the repository under MIT.
+- Added a Deployment Tags section to the deployment standards: no production deploy from an untagged commit, an annotated tag on the exact deployed commit recording environment and time, tags pushed as part of the release, deployed tags never moved or force-updated, and preview and staging left untagged.

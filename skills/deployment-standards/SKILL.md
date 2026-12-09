@@ -49,6 +49,14 @@ jobs:
 - Every release has a rollback that is a single command.
 - Exercise the rollback before the release it protects. An unexercised rollback does not exist.
 
+## Deployment Tags
+
+- Every production deployment is made from a tagged commit. Do not deploy to production from an untagged commit.
+- Create an annotated tag on the exact commit being deployed, before the deployment starts, named after the version such as `v1.4.2`. The tag message records the environment and the deployment time.
+- Push the tag as part of the release. A tag that exists only on one machine is not an archive.
+- Never move, delete, or force-update a tag that has been deployed. A rollback deploys an earlier tag; it does not rewrite one.
+- Preview and staging deployments are not tagged. The tag set is exactly the set of versions that reached production.
+
 ## Versioning and Release Notes
 
 - Version numbers, changelog entries, and tags are generated from Conventional Commits. Do not write them by hand.
