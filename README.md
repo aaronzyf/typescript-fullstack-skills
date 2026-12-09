@@ -17,6 +17,8 @@ This project uses a layered structure: general standards provide the foundation,
 通用开发规范，涵盖：
 
 - TypeScript 优先和 workspace 项目组织
+- 格式交给 Prettier、检查交给 ESLint，不在散文里约定风格
+- 提交前对暂存文件自动格式化，ESLint 纳入统一验证命令
 - 项目启动时确认用户身份，新手和专业走两条提问路径
 - 启动最多两轮提问：首轮通用，次轮只针对专业用户；能读取的不问
 - 需求文档和必要的流程图
@@ -40,6 +42,8 @@ This project uses a layered structure: general standards provide the foundation,
 General development standards covering:
 
 - TypeScript-first development and workspace organization
+- Formatting owned by Prettier and lint rules by ESLint, not restated in prose
+- Staged files formatted automatically before each commit, with ESLint inside the verification command
 - Identify the user at kickoff, with separate question paths for beginners and professionals
 - At most two kickoff rounds: one universal, one conditional on a professional role, with inspection before asking
 - Requirements documents and necessary flowcharts

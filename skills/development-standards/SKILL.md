@@ -18,6 +18,24 @@ Apply these rules to all development work. Do not invent additional conventions.
 - When a workspace contains multiple projects, every script used by any child project must also be represented in the root-level `scripts` section.
 - Add a document at the project root that explains the purpose of each script.
 
+## Formatting and Linting
+
+- Formatting and naming are not negotiated in prose. Prettier owns formatting and ESLint owns lint rules. These standards do not restate what the tools already enforce.
+- Naming follows the conventions already used by the language, the framework, and the surrounding code. Do not introduce a separate naming scheme.
+- Keep one Prettier configuration at the repository root and apply it to every subproject without per-project overrides.
+- Formatting runs automatically before every commit, on the staged files only.
+
+```json
+{
+  "lint-staged": {
+    "*.{ts,tsx,js,jsx,css,md,json}": "prettier --write"
+  }
+}
+```
+
+- ESLint runs inside the single verification command rather than as a separate manual step.
+- Do not commit with `--no-verify` when the hook fails, and do not disable a rule inline to make a commit pass. Fix the code, or change the rule for the whole repository and record the reason.
+
 ## Type Safety and Shared Types
 
 - All data types shared between frontend and backend must remain connected and consistent.
