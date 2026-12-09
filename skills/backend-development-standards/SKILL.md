@@ -1,6 +1,6 @@
 ---
 name: backend-development-standards
-description: Apply the user's backend architecture conventions when designing or implementing backend services, APIs, persistence, middleware, and server-side layers.
+description: Conventions for a horizontally scalable monolith, decoupled layers, server-side authorization, unguessable public identifiers, and middleware review. Load for any backend service, API, or persistence work.
 metadata:
   short-description: Apply backend architecture conventions
 ---

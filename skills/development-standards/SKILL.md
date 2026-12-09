@@ -1,6 +1,6 @@
 ---
 name: development-standards
-description: Apply the user's general development conventions when creating, editing, reviewing, or refactoring code. Use this as the base skill for all projects, then apply the frontend or backend skill when the project involves those areas.
+description: TypeScript-first conventions for project layout, type safety, documentation, errors, module exports, and agent collaboration. Use as the base skill for any coding task, then add the frontend, backend, testing, or deployment standards by project type and lifecycle stage.
 metadata:
   short-description: Apply general development conventions
 ---

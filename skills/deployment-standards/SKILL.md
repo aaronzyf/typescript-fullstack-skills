@@ -1,6 +1,6 @@
 ---
 name: deployment-standards
-description: Apply these delivery conventions when configuring CI, preparing a release, changing environments or secrets, writing database migrations, or setting up rollback and monitoring. Load this skill together with the general development standards whenever a task touches continuous integration, environments, migrations, or a release.
+description: CI scope, environments, backward-compatible migrations, single-command rollback, generated versioning, observability, and dependency audit. Load for CI, environments, migrations, or a release.
 metadata:
   short-description: Apply delivery conventions
 ---

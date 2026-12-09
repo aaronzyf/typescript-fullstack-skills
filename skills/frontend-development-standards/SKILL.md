@@ -1,6 +1,6 @@
 ---
 name: frontend-development-standards
-description: Apply the user's frontend architecture and component design conventions when building or changing frontend applications, UI components, business components, or frontend rendering flows.
+description: Conventions for business and UI component structure, co-located styles, async request state, context composition, theming and design system, accessibility, and rendering strategy. Load for any frontend application or UI work.
 metadata:
   short-description: Apply frontend architecture conventions
 ---

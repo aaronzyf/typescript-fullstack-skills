@@ -1,6 +1,6 @@
 ---
 name: testing-standards
-description: Apply these testing conventions when adding tests, changing code that tests protect, fixing a defect, or judging whether an existing test actually protects a behavior. Load this skill together with the general development standards whenever the task involves writing, running, or evaluating tests.
+description: Red-first tests, boundary coverage, mocking at the abstraction layer, reproduce-before-fix, coverage as a diagnostic, and restrictions on how agents may change tests. Load when writing, running, or judging tests.
 metadata:
   short-description: Apply testing conventions
 ---
