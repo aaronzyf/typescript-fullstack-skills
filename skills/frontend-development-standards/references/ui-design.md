@@ -49,3 +49,21 @@ They render from local mock data typed against the real domain types. They do no
 - The route is excluded from the production build or sits behind a development-only flag. It is never a public page.
 - The pages are the review target: the professional path waits for confirmation, the beginner path sees them with a one-sentence explanation and continues unless the user objects.
 - Further chapters — interaction, motion, content and tone, iconography — are added when they have rules. Do not invent them ahead of need.
+
+## Tokens in Code
+
+The Design System defines the values; one module publishes them to the application.
+
+```ts
+export const space = { 1: '4px', 2: '8px', 4: '16px' } as const;
+export const fontSize = { sm: '0.875rem', base: '1rem', lg: '1.125rem' } as const;
+export type Space = keyof typeof space;
+```
+
+- Define every token in one module: primitive scales and semantic roles, declared `as const`. That module is the only hand-written source; everything else projects it.
+- Publish through exactly one channel, chosen by the stack: the build tool's theme configuration (`theme.extend` in Tailwind, or a generated `@theme` block), CSS custom properties written at the root, or the UI framework's own theme object (`createTheme`, `extendTheme`, `ConfigProvider`). Two channels at once duplicate the values and drift.
+- When the framework already owns theming, feed its theme from the token module and use its provider. Do not wrap it in a second theme layer of your own.
+- The provider decides the mode (`light`, `dark`, `system`), persists it, and resolves it before the first paint so the page does not flash. It publishes the tokens and exposes a typed reader; it holds no component styles and no business state.
+- Components take token keys, not raw values: `space="2"`, `size="sm"`, `tone="danger"`. A literal color or pixel value inside a component is a defect.
+- The Foundations page renders from those same token objects, so a new token appears there without a second edit.
+- Add a component-level token only when the semantic layer cannot express the variant. Each one is a second place to keep in sync with the component.

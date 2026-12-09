@@ -71,7 +71,7 @@ Frontend standards covering:
 - Abstraction of repeated async request state
 - Context Provider composition
 - Design System first: semantic tokens defined for both Light and Dark modes
-- Design System as a real in-app route: Foundations, a state matrix for every component, and two example pages on mock data, specified in `references/ui-design.md`
+- Design System as a real in-app route: Foundations, a state matrix for every component, and two example pages on mock data; tokens live in one module and publish through a single channel, specified in `references/ui-design.md`
 - Light Mode and Dark Mode are both required, never added after the fact
 - Asking about multilingual support
 - Rendering strategies for consumer-facing and internal products

@@ -71,7 +71,7 @@
 - 异步请求状态抽象
 - Context Provider 聚合
 - Design System 先行：语义 token 层同时定义 Light/Dark 两套取值
-- Design System 做成应用内真实页面：基础令牌、每个组件的状态矩阵、两个 mock 数据示例页，规格见 `references/ui-design.md`
+- Design System 做成应用内真实页面：基础令牌、每个组件的状态矩阵、两个 mock 数据示例页；token 只在一个模块定义、只走一条发布通道，规格见 `references/ui-design.md`
 - Light Mode 和 Dark Mode 必须都做，不做事后补加
 - 多语言需求先询问用户
 - C 端和内部产品的渲染策略

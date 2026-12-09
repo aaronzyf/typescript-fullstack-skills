@@ -47,6 +47,7 @@ When many Context Providers are required, do not write a large deeply nested JSX
 Read [`references/ui-design.md`](references/ui-design.md) before starting interface work. It holds the specification: what the Design System pages contain, how component states are shown, and what the example pages prove.
 
 - Both Light Mode and Dark Mode are built at the Design System stage, before the first page. Retrofitting the second mode is the main source of theme defects.
+- Tokens are defined in one module and published through exactly one channel: the build tool's theme configuration, CSS custom properties, or the UI framework's own theme. When the framework already owns theming, feed it instead of wrapping it.
 - Components reference semantic tokens only. A literal color inside a component is a defect, not a style choice.
 - Contrast is checked in both modes against the same floor before pages are built.
 - The example pages render from mock data typed against the domain types, not from the backend.
