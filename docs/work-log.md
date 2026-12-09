@@ -1,3 +1,9 @@
+## Open Items
+
+- Mark each rule as a hard constraint or a personal preference. Rules with an objective cost — no swallowed errors, red-first tests, backward-compatible migrations, unguessable identifiers — stay hard; stylistic choices such as CSS in JS, the root script mirror, or `useCallPromise` are preferences a project may override.
+- Attach the origin of each rule: the incident or project that produced it. A rule with no recorded cost is a candidate for removal.
+- Run the standards on two or three real projects before the next version tag. The first real violations are the ones worth encoding.
+
 # Work Log
 
 ## 2026-12-09
