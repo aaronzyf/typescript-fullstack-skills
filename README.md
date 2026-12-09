@@ -18,7 +18,7 @@ This project uses a layered structure: general standards provide the foundation,
 
 - TypeScript 优先和 workspace 项目组织
 - 项目启动时确认用户身份，新手和专业走两条提问路径
-- 启动最多一轮提问，先从仓库和系统里读取，读不到才问用户
+- 启动最多两轮提问：首轮通用，次轮只针对专业用户；能读取的不问
 - 需求文档和必要的流程图
 - 前后端共享类型与泛型设计
 - 严格类型安全和 schema 校验
@@ -41,7 +41,7 @@ General development standards covering:
 
 - TypeScript-first development and workspace organization
 - Identify the user at kickoff, with separate question paths for beginners and professionals
-- At most one round of kickoff questions, inspecting the repository and system before asking
+- At most two kickoff rounds: one universal, one conditional on a professional role, with inspection before asking
 - Requirements documents and necessary flowcharts
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation

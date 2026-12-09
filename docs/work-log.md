@@ -22,3 +22,4 @@
 - Added the requirement to ask whether the repository should contain only the code directory or the entire project directory.
 - Added the requirement to identify the user at project start and scope questions according to the user's role.
 - Finalized the frontend Design System rule to require exactly two example pages and explicit user confirmation before continuing.
+- Made the kickoff two rounds by design: a universal first round carrying the role and the goal, and a professional-only second round carrying the stack, repository scope, and agent count. The cap is stated so the role branch and the question budget stop contradicting each other.

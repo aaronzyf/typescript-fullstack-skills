@@ -76,7 +76,7 @@ Apply the same approach to frontend components, backend type design, and functio
 
 ## Project Kickoff
 
-Ask at most one round of questions before starting work. Ask only what changes the implementation and cannot be read from the repository, the filesystem, or the conversation. Ask every remaining question in the same round.
+Ask at most two rounds of questions before starting work. The first round is identical for every user and asks only what changes the implementation and cannot be read from the repository, the filesystem, or the conversation. The second round exists only on the professional path. Never open a third round.
 
 ### Read, do not ask
 
@@ -92,21 +92,24 @@ Ask only when no signal exists, such as an empty repository on a machine with se
 
 ### Classify the user first
 
-Ask the user to identify their role or experience level before anything else: a programming beginner, a frontend developer, a backend developer, or a full-stack developer.
+Determine the role from the conversation when it is already established, for example from a stack the user named or a codebase they described. Otherwise ask.
 
-Use the role to decide how much to explain and which questions are worth asking. A question far outside the user's role that does not require their approval is answered independently with the common default.
+The first round carries two questions for every profile: the user's role or experience level (a programming beginner, a frontend developer, a backend developer, or a full-stack developer), and what the user wants to build.
+
+Use the role to decide how much to explain and which questions are worth asking. A question far outside the user's role that does not require the user's approval is answered independently with the common default.
 
 ### Beginner path
 
-- Ask what the user wants to build. Do not ask about technology.
+- Ask nothing beyond the first round.
 - Choose the most common stack for the task, and state the choice in one sentence together with how it can be replaced later.
 - Default to a single agent and a repository that holds the entire project.
 - Do not ask a beginner to approve decisions they cannot evaluate. Explain the choice and its reversal instead.
 
 ### Professional path
 
-- Ask, in the same round: what is being built, the preferred technology stack, whether the repository holds only the code or the whole project, and whether one agent or several will work on it.
-- Do not turn these into separate rounds. A question that can wait for the moment it matters is asked at that moment.
+- The second round, when the first round left these open, asks the preferred technology stack, whether the repository holds only the code or the whole project, and whether one agent or several will work on it.
+- Ask these three in one message, then start work.
+- A question that can wait for the moment it matters is asked at that moment. The push destination is asked immediately before the first push.
 
 ### Deferred questions
 
