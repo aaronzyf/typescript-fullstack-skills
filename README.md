@@ -34,9 +34,10 @@ General development standards covering:
 - TypeScript full-stack as the premise, switching to a workspace once a second independently buildable or deployable package appears
 - One UI-free shared package for data structures and pure functions, neutral across browser, native, and node, with UI components and design tokens kept per application
 - Formatting owned by Prettier and lint rules by ESLint, not restated in prose
-- Staged files formatted automatically before each commit, with ESLint inside the verification command
+- Formatting first in the verification command, with the commit hook checking rather than rewriting and ESLint inside the same command
 - Identify the user at kickoff, with separate question paths for beginners and professionals
 - At most two kickoff rounds: one universal, one conditional on a professional role, with inspection before asking
+- An architecture skeleton before the first feature: envelope, error catalog, validation entry point, storage abstraction, database naming, and generated module skeleton
 - Requirements documents and necessary flowcharts
 - Shared frontend/backend types and generic design
 - Strict type safety and schema validation

@@ -21,16 +21,20 @@ Apply these rules to all development work. They assume a TypeScript stack on bot
 
 - Formatting and naming are not negotiated in prose: Prettier owns formatting, ESLint owns lint rules, and naming follows the language, the framework, and the surrounding code.
 - Keep one Prettier configuration at the repository root and apply it to every subproject without per-project overrides.
-- Formatting runs automatically before every commit, on the staged files only.
+- Formatting is the first step of the verification command, ahead of lint, typecheck, and tests. Verification runs on the exact bytes that will be committed.
+- Pin the formatter version in devDependencies and commit the configuration together with `.editorconfig`. A format that differs from the repository's intent is a configuration defect, not an agent habit.
+- A commit hook checks formatting and refuses the commit on a mismatch. It never rewrites files: a rewrite at commit time changes files after the work was already reasoned about and verified.
 
 ```json
 {
   "lint-staged": {
-    "*.{ts,tsx,js,jsx,css,md,json}": "prettier --write"
+    "*.{ts,tsx,js,jsx,css,md,json}": "prettier --check"
   }
 }
 ```
 
+- After the formatter rewrites a file, re-read it before the next edit and re-run the full verification. Never build the next change on a version of the file that no longer exists on disk.
+- Formatting changes produced by the current work belong to the same commit. Formatting a file nobody touched is a separate `style:` commit, never mixed into a feature change.
 - Do not commit with `--no-verify` when the hook fails, and do not disable a rule inline to make a commit pass. Fix the code, or change the rule for the whole repository and record the reason.
 
 ## Type Safety and Shared Types
@@ -132,6 +136,17 @@ Determine the role from the conversation when it is already established, for exa
 ### After the kickoff
 
 - Initialize a local Git repository at the same time as the project.
+- Lay the architecture skeleton before the first feature: the pieces that every later feature assumes are already decided and wired.
+  - A unified response envelope, so every success and failure returns the same shape.
+  - An error catalog with its statuses and typed parameters, plus the boundary that maps business errors to responses and defects to a generic 500.
+  - An input-validation entry point, so no controller parses raw query, params, or bodies by hand.
+  - A storage abstraction for tokens, preferences, and other persisted state, without direct `localStorage` or `sessionStorage` calls in features.
+  - The database naming convention applied to the initial schema, before migrations accumulate.
+  - The module or component generators run, and the generated skeleton compiled, so the framework owns its shape.
+- One slice of the skeleton does not block another: envelope, errors, and validation can be laid down in parallel once the contract is frozen. Features start only when the pieces they depend on exist and compile.
+- The skeleton is an empty shell with no feature logic. Its value is that a later rule violation is caught where it belongs, instead of surfacing as a batch of `fix` commits after features are built.
+
+
 
 ## New Project Directory Structure
 

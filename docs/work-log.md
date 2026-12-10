@@ -23,6 +23,18 @@
 - Chose a whole-snapshot refresh over a trimmed fork: `scripts/sync-ui-design-data.sh` fetches the pinned commit and replaces `vendor/` wholesale, and CI validates the data and runs one search, so the snapshot never carries local patches that a later sync has to reapply.
 - Constrained the dataset in the skill text rather than in the data: it is evidence, not a second rulebook; the repository wins on disagreement; queries use English keywords; `--design-system` output is a draft written under `docs/design/drafts/`, never persisted into the repository; `--stack` never overrides framework or repository conventions.
 
+### Architecture skeleton
+
+- Added a step after the kickoff in the general skill: lay the architecture skeleton before the first feature. The pieces are the response envelope, error catalog, validation entry point, storage abstraction, database naming applied to the initial schema, and the generated module skeleton.
+- Motivated it with the observed failure mode: cross-cutting rules that arrive late surface as a batch of `fix` commits after features are built, each rewriting many files and re-running verification. A skeleton catches the same violations where they belong.
+- Stated that skeleton slices do not block one another once the contract is frozen, and that the skeleton is an empty shell with no feature logic.
+
+### Formatting pipeline- Moved formatting from the commit hook into the verification command as its first step, ahead of lint, typecheck, and tests. Verification now runs on the exact bytes that will be committed.
+- The commit hook only checks formatting and refuses the commit; it never rewrites staged files. A rewrite at commit time changes code after the work was reasoned about and verified, leaving the agent's context older than the file on disk.
+- After a formatter rewrite, the file is re-read before the next edit and the full verification runs again.
+- Formatting produced by the current change stays in the same commit; formatting untouched files is a separate `style:` commit.
+- Pinned the formatter version and committed its configuration with `.editorconfig`, treating a divergent format as a configuration defect rather than an agent habit.
+
 ## 2026-12-09
 
 - Removed the two-version documentation rule. One `README.md` serves humans and agents; a second version drifts and a drifted copy is read as an instruction. Architecture notes and decision records live under `docs/` only when needed.
