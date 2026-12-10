@@ -6,7 +6,7 @@
 
 ## 概览
 
-本项目采用分层设计：通用规范作为基础，其余规范沿两条轴叠加——按项目类型（前端、后端）和按生命周期阶段（测试、交付）。规范内容来自持续整理的个人开发习惯，并会随着实际使用继续演进。
+本项目采用分层设计：通用规范作为基础，其余规范沿三条轴叠加——按项目类型（前端、后端）、按生命周期阶段（测试、交付）和按视觉方向。规范内容来自持续整理的个人开发习惯，并会随着实际使用继续演进。
 
 ## 适用范围
 
@@ -121,6 +121,19 @@
 - 版本号与 changelog 从提交信息生成
 - 上线前必备的错误上报、业务日志和健康检查
 
+### `ui-design-standards`
+
+视觉方向规范，涵盖：
+
+- 先定方向的顺序：产品类型与使用姿态、密度、风格家族、配色、字体、动效
+- 需求冲突时的优先级阶梯，可访问性、触控、性能排在风格之前
+- 每个视觉选择都要给证据：服务什么产品类型、满足什么约束、拒绝了哪个默认做法
+- 评审硬线：两种模式下正文对比度 4.5:1、点击区 44px、尊重 reduced-motion、不用 emoji 当图标
+- 十二个按产品类型的起步方向，是候选而不是规则
+- 项目自己的设计系统和令牌优先于任何候选，原始 hex 不进组件
+- 配色由一个主色、一条中性色阶和状态色构成，另给密度档位与字体阶数
+- 内置 ui-ux-pro-max 数据集的离线快照与检索脚本，按 commit 固定、整体刷新，只作证据，不作第二套规则
+
 ## 使用方式
 
 将 `development-standards` 作为基础 skill 使用；其余 skill 按项目类型和生命周期阶段叠加加载。
@@ -136,6 +149,9 @@
 按生命周期阶段：
   testing-standards
   deployment-standards
+
+按视觉方向：
+  ui-design-standards
 ```
 
 ## 项目结构
@@ -155,14 +171,23 @@ skills/
 ├── testing-standards/
 │   ├── SKILL.md
 │   └── agents/openai.yaml
-└── deployment-standards/
+├── deployment-standards/
+│   ├── SKILL.md
+│   └── agents/openai.yaml
+└── ui-design-standards/
     ├── SKILL.md
-    └── agents/openai.yaml
+    ├── agents/openai.yaml
+    ├── references/visual-direction.md
+    └── vendor/
+        ├── data/
+        ├── scripts/
+        ├── LICENSE
+        └── SOURCE.md
 ```
 
 ## 安装
 
-把五个目录装进你所用的 agent 的 skill 目录。Codex 读的是 `~/.codex/skills`；其他宿主各有自己的路径，指向本仓库的 `skills/` 即可。装完重启会话，新 skill 才会被发现。
+把六个目录装进你所用的 agent 的 skill 目录。Codex 读的是 `~/.codex/skills`；其他宿主各有自己的路径，指向本仓库的 `skills/` 即可。装完重启会话，新 skill 才会被发现。
 
 ```sh
 SKILLS_DIR=${SKILLS_DIR:-~/.codex/skills}

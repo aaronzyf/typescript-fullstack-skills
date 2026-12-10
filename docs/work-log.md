@@ -13,6 +13,16 @@
 - Shared types are contracts, not the internal model: DTOs, domain enums, and pure result types in, ORM entities and server-only structures out. Design does not cross projects at all, and neither does anything visual: no hex values, font families, or brand primitives in `shared`, even though they compile. UI components and semantic tokens are per application.
 - Added `## Page Structure` to the frontend skill: one page per folder, an entry component that only composes, splitting into page-local components once the entry passes a screen or roughly 150 lines, names describing what the block shows, promotion only on the second page, and framework routing conventions first.
 
+### UI design skill
+
+- Added `ui-design-standards` as a sixth skill and a third axis next to project type and lifecycle stage. It decides what an interface should feel like; the frontend skill keeps tokens, theming, and page structure, and the two cross-link instead of repeating each other.
+- The skill is a distilled document plus a vendored dataset. The document carries the decision order, the priority ladder, an evidence rule, review gates, and a candidate-versus-decision boundary.
+- `references/visual-direction.md` holds twelve starting directions by product type plus density bands, palette construction, a type scale, and four steps for applying a row. Values are starting points; the project's own tokens win.
+- Hard lines are limited to checks the frontend skill does not already state: 4.5:1 text contrast in both modes, 44px touch targets, reduced motion, no emoji icons, density matching the product, and light and dark designed together.
+- Vendored the upstream dataset at commit `7a2be25` under `vendor/`: all 12 domains, 23 stacks, provenance files, and six scripts, byte-identical and unmodified, with the MIT license and a `SOURCE.md` recording the commit and the included and excluded files.
+- Chose a whole-snapshot refresh over a trimmed fork: `scripts/sync-ui-design-data.sh` fetches the pinned commit and replaces `vendor/` wholesale, and CI validates the data and runs one search, so the snapshot never carries local patches that a later sync has to reapply.
+- Constrained the dataset in the skill text rather than in the data: it is evidence, not a second rulebook; the repository wins on disagreement; queries use English keywords; `--design-system` output is a draft written under `docs/design/drafts/`, never persisted into the repository; `--stack` never overrides framework or repository conventions.
+
 ## 2026-12-09
 
 - Removed the two-version documentation rule. One `README.md` serves humans and agents; a second version drifts and a drifted copy is read as an instruction. Architecture notes and decision records live under `docs/` only when needed.

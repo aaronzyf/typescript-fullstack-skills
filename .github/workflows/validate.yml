@@ -15,3 +15,7 @@ jobs:
           python-version: "3.x"
       - name: Validate skill files
         run: python3 scripts/validate_skills.py
+      - name: Validate vendored design data
+        run: |
+          python3 skills/ui-design-standards/vendor/scripts/validate_data.py
+          python3 skills/ui-design-standards/vendor/scripts/search.py "keyboard focus modal" --domain ux > /dev/null

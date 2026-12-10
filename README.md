@@ -6,7 +6,7 @@ A set of skills for coding agents working on TypeScript full-stack projects: dev
 
 ## Overview
 
-This project uses a layered structure: general standards provide the foundation, and the remaining standards are applied along two axes, by project type (frontend, backend) and by lifecycle stage (testing, delivery). The rules are based on continuously collected development preferences and may evolve through future use.
+This project uses a layered structure: general standards provide the foundation, and the remaining standards are applied along three axes, by project type (frontend, backend), by lifecycle stage (testing, delivery), and by visual direction. The rules are based on continuously collected development preferences and may evolve through future use.
 
 ## Scope
 
@@ -121,6 +121,19 @@ Deployment standards covering:
 - Version numbers and changelogs generated from commits
 - Error reporting, business logging, and a health endpoint before launch
 
+### `ui-design-standards`
+
+Visual direction standards covering:
+
+- A direction fixed in order: product type and posture, density, style family, palette, type, motion
+- A priority ladder when requirements conflict, with accessibility, touch, and performance ahead of style
+- Evidence for every visual choice: the product type it serves, the constraint it satisfies, and the default it rejects
+- Review gates: 4.5:1 text contrast in both modes, 44px touch targets, reduced motion, no emoji as icons
+- Twelve starting directions by product type, as candidates rather than rules
+- A project's own design system and tokens outrank any candidate, and raw hex never enters a component
+- A palette built from one accent, a neutral ramp, and status colors, with density bands and a type scale
+- An offline snapshot of the ui-ux-pro-max dataset with its search script, pinned by commit, refreshed wholesale, and treated as evidence rather than a second rulebook
+
 ## Usage
 
 Use `development-standards` as the base skill, then load additional skills by project type and lifecycle stage.
@@ -136,6 +149,9 @@ By project type:
 By lifecycle stage:
   testing-standards
   deployment-standards
+
+By visual direction:
+  ui-design-standards
 ```
 
 ## Project Structure
@@ -155,14 +171,23 @@ skills/
 ├── testing-standards/
 │   ├── SKILL.md
 │   └── agents/openai.yaml
-└── deployment-standards/
+├── deployment-standards/
+│   ├── SKILL.md
+│   └── agents/openai.yaml
+└── ui-design-standards/
     ├── SKILL.md
-    └── agents/openai.yaml
+    ├── agents/openai.yaml
+    ├── references/visual-direction.md
+    └── vendor/
+        ├── data/
+        ├── scripts/
+        ├── LICENSE
+        └── SOURCE.md
 ```
 
 ## Installation
 
-Install the five directories into the skill directory your agent reads. Codex reads `~/.codex/skills`; other hosts have their own path and only need it pointed at `skills/` in this repository. Restart the session so the new skills are discovered.
+Install the six directories into the skill directory your agent reads. Codex reads `~/.codex/skills`; other hosts have their own path and only need it pointed at `skills/` in this repository. Restart the session so the new skills are discovered.
 
 ```sh
 SKILLS_DIR=${SKILLS_DIR:-~/.codex/skills}
